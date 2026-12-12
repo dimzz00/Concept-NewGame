@@ -8,6 +8,7 @@ const SessionFactory = preload("res://src/presentation/session_factory.gd")
 
 var catalog
 var balance
+var selected_stage: String = "stage_1"
 var _loaded := false
 
 func ensure_loaded() -> void:

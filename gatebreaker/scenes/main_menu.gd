@@ -31,8 +31,13 @@ func _ready() -> void:
 	title.add_theme_color_override("font_color", Palette.get_color("gold"))
 	v.add_child(title)
 
-	var btn := Button.new()
-	btn.text = "OPERASI BARU"
-	btn.custom_minimum_size = Vector2(0, 64)
-	btn.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/battle.tscn"))
-	v.add_child(btn)
+	for entry in [["Stage 1", "stage_1"], ["Stage 2", "stage_2"], ["Stage 3", "stage_3"]]:
+		var b := Button.new()
+		b.text = str(entry[0])
+		b.custom_minimum_size = Vector2(0, 56)
+		b.pressed.connect(_on_stage.bind(str(entry[1])))
+		v.add_child(b)
+
+func _on_stage(stage_id: String) -> void:
+	Game.selected_stage = stage_id
+	get_tree().change_scene_to_file("res://scenes/battle.tscn")

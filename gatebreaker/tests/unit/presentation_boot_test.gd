@@ -30,6 +30,12 @@ func test_view_scripts_parse() -> void:
 	]:
 		assert_true(load(p) != null, p + " parse")
 
+func test_game_has_selected_stage() -> void:
+	var Game = load("res://src/presentation/game.gd")
+	var g = Game.new()
+	assert_eq(str(g.selected_stage), "stage_1", "default stage_1")
+	g.free()
+
 func test_slot_panel_has_skill_signal() -> void:
 	var SlotPanelView = load("res://src/presentation/slot_panel_view.gd")
 	var v = SlotPanelView.new()

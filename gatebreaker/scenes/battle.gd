@@ -11,7 +11,6 @@ const ResultOverlay = preload("res://src/presentation/result_overlay.gd")
 
 const TICK := 1.0 / 30.0
 const LANE_LENGTH := 10.0
-const STAGE_ID := "stage_1"
 
 var _ctx
 var _vm
@@ -29,7 +28,7 @@ func _ready() -> void:
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
-	_ctx = Game.build_session(STAGE_ID)
+	_ctx = Game.build_session(Game.selected_stage)
 	_vm = BattleViewModel.new(_ctx["session"], _ctx["field"], _ctx["wallet"], _ctx["base_hp_max"], _ctx["unit_cap"], Game.catalog.units(), Game.catalog.enemies(), Game.catalog.cores(), Game.catalog.items())
 
 	_hud = HudView.new()
