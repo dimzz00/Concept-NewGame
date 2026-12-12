@@ -185,7 +185,9 @@
         { "time": 0.0, "lane": 0, "enemy_kind": "dark_knight" },
         { "time": 1.5, "lane": 1, "enemy_kind": "shaman" } ] },
       { "index": 15, "entries": [
-        { "time": 0.0, "lane": 1, "enemy_kind": "gorum" } ] }
+        { "time": 0.0, "lane": 1, "enemy_kind": "gorum" },
+        { "time": 2.0, "lane": 0, "enemy_kind": "dark_knight" },
+        { "time": 3.0, "lane": 2, "enemy_kind": "dark_knight" } ] }
     ]
   }
 }

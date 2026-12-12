@@ -68,3 +68,7 @@ func test_three_stages_fifteen_waves() -> void:
 			if str(e["enemy_kind"]) == "gorum":
 				has_boss = true
 		assert_true(has_boss, stage + " boss di wave 15")
+
+func test_run_sim_base_hp_aligned() -> void:
+	var bal = DataLoader.load_json("res://data/balance.json")["value"]
+	assert_eq(int(bal.get("run_base_hp", -1)), int(bal.get("sim_base_hp", -2)), "run_base_hp == sim_base_hp (no drift)")
