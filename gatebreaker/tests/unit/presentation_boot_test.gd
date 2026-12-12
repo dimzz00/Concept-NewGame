@@ -36,6 +36,10 @@ func test_game_has_selected_stage() -> void:
 	assert_eq(str(g.selected_stage), "stage_1", "default stage_1")
 	g.free()
 
+func test_lab_scene_loads() -> void:
+	var ps = load("res://scenes/lab.tscn")
+	assert_true(ps is PackedScene, "lab termuat")
+
 func test_slot_panel_has_skill_signal() -> void:
 	var SlotPanelView = load("res://src/presentation/slot_panel_view.gd")
 	var v = SlotPanelView.new()
