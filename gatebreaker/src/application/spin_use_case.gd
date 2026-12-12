@@ -35,3 +35,11 @@ func spin() -> Dictionary:
 	if int(evaluation["line_count"]) > 0:
 		_bus.emit("LineMatched", evaluation)
 	return {"ok": true, "value": {"board": board, "evaluation": evaluation}, "error": ""}
+
+func spin_free() -> Dictionary:
+	var board: Array = _slot.spin()
+	var evaluation := LineEvaluator.evaluate(board)
+	_bus.emit("SlotSpun", {"board": board, "cost": 0})
+	if int(evaluation["line_count"]) > 0:
+		_bus.emit("LineMatched", evaluation)
+	return {"ok": true, "value": {"board": board, "evaluation": evaluation}, "error": ""}

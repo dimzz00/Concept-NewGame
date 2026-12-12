@@ -33,3 +33,10 @@ func test_deducts_cost_and_emits() -> void:
 	assert_true(result["ok"], "spin berhasil")
 	assert_eq(wallet["credits"], 90.0, "biaya dasar 10 terpotong")
 	assert_eq(emitted[0], 1, "event SlotSpun dipancarkan")
+
+func test_spin_free_no_cost() -> void:
+	var wallet := {"credits": 0.0, "energy": 0.0}
+	var setup := _setup(wallet)
+	var r = setup["use"].spin_free()
+	assert_true(r["ok"], "spin gratis berhasil walau saldo 0")
+	assert_eq(wallet["credits"], 0.0, "tanpa potong kredit")
