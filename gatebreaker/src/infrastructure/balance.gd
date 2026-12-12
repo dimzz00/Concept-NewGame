@@ -20,3 +20,13 @@ func get_number(path: String, default_value: float) -> float:
 	if typeof(node) == TYPE_FLOAT or typeof(node) == TYPE_INT:
 		return float(node)
 	return default_value
+
+func get_array(path: String, default_value: Array) -> Array:
+	var node = _document
+	for part in path.split("/"):
+		if typeof(node) != TYPE_DICTIONARY or not node.has(part):
+			return default_value
+		node = node[part]
+	if typeof(node) == TYPE_ARRAY:
+		return node
+	return default_value
