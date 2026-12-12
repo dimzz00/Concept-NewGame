@@ -94,3 +94,11 @@ func test_stage_resolves_when_all_units_die() -> void:
 	assert_true(stage.is_finished(), "stage resolve tanpa crash")
 	assert_true(stage.is_won(), "base selamat -> menang walau unit habis")
 	assert_true(field.base_hp > 0, "base belum hancur")
+
+func test_wave_shield_applied() -> void:
+	var RunEffects = preload("res://src/domain/effects/run_effects.gd")
+	var eff = RunEffects.new(["aegis_grid"], {"aegis_grid": {"effect": "wave_shield", "value": 20}})
+	var unit = _strong_unit()
+	var units: Array = [unit]
+	var stage = StageRunner.new(Battlefield.new(3, 20), units, [[]], EventBus.new(), ENEMIES, 0.5, 1.0, eff)
+	assert_eq(unit.shield, 20, "shield awal wave")

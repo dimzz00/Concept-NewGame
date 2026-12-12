@@ -143,3 +143,13 @@ func test_anti_air_unit_blocks_flying_enemy() -> void:
 	for _i in range(30):
 		s["combat"].step(1.0)
 	assert_eq(s["field"].base_hp, 100, "wyvern diblok unit anti-air")
+
+func test_lifesteal_heals_unit() -> void:
+	var RunEffects = preload("res://src/domain/effects/run_effects.gd")
+	var eff = RunEffects.new(["vampiric"], {"vampiric": {"effect": "lifesteal_pct", "value": 50}})
+	var u = Unit.new("grunt", {"hp": 100, "atk": 40, "atk_speed": 10.0, "range": 10.0, "armor": 0}, 0, 1.0)
+	u.take_damage(50)  # hp 50
+	var field = Battlefield.new(3, 100)
+	var combat = Combat.new(field, [u], Wave.new([{"time": 0.0, "lane": 0, "enemy_kind": "tank"}]), EventBus.new(), ENEMIES, 10.0, 0.5, 1.0, eff)
+	combat.step(0.1)
+	assert_true(u.hp > 50, "lifesteal menyembuhkan")

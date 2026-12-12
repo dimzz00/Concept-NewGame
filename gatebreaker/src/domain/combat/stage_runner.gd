@@ -13,13 +13,14 @@ var _bus
 var _enemies_data: Dictionary
 var _contact_distance: float
 var _enemy_atk_speed: float
+var _effects
 var _index: int = 0
 var _combat
 var _finished: bool = false
 var _won: bool = false
 var _stage_emitted: bool = false
 
-func _init(battlefield, units: Array, waves: Array, bus, enemies_data: Dictionary, contact_distance: float = 0.5, enemy_atk_speed: float = 1.0) -> void:
+func _init(battlefield, units: Array, waves: Array, bus, enemies_data: Dictionary, contact_distance: float = 0.5, enemy_atk_speed: float = 1.0, effects = null) -> void:
 	_battlefield = battlefield
 	_units = units
 	_waves = waves
@@ -27,6 +28,7 @@ func _init(battlefield, units: Array, waves: Array, bus, enemies_data: Dictionar
 	_enemies_data = enemies_data
 	_contact_distance = contact_distance
 	_enemy_atk_speed = enemy_atk_speed
+	_effects = effects
 	if _waves.is_empty():
 		_finished = true
 		_won = true
@@ -36,7 +38,10 @@ func _init(battlefield, units: Array, waves: Array, bus, enemies_data: Dictionar
 
 func _start_wave(index: int) -> void:
 	_index = index
-	_combat = Combat.new(_battlefield, _units, Wave.new(_waves[index]), _bus, _enemies_data, 10.0, _contact_distance, _enemy_atk_speed)
+	if _effects != null and _effects.wave_shield > 0:
+		for unit in _units:
+			unit.add_shield(_effects.wave_shield)
+	_combat = Combat.new(_battlefield, _units, Wave.new(_waves[index]), _bus, _enemies_data, 10.0, _contact_distance, _enemy_atk_speed, _effects)
 
 func step(dt: float) -> void:
 	if _finished or _combat == null:
