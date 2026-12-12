@@ -31,8 +31,11 @@ func _session(stage: Array, credits: int = 100, slot = null) -> Dictionary:
 	return {"session": session, "wallet": wallet, "bus": bus, "field": field}
 
 func _emit_line(bus, line_count: int, jackpot: bool = false) -> void:
+	var lines: Array = []
+	for _i in range(maxi(1, line_count)):
+		lines.append({"kind": "unit", "cells": [0, 1, 2], "symbol_id": "unit_grunt"})
 	bus.emit("LineMatched", {
-		"lines": [{"kind": "unit", "cells": [0, 1, 2], "symbol_id": "unit_grunt"}],
+		"lines": lines,
 		"line_count": line_count,
 		"jackpot": jackpot,
 	})
@@ -131,3 +134,77 @@ func test_spin_cost_and_can_spin_exposed() -> void:
 	assert_true(s["session"].can_spin(), "cukup kredit -> bisa spin")
 	var broke := _session([[]], 0)
 	assert_false(broke["session"].can_spin(), "kredit 0 -> tak bisa spin")
+
+func _session_with(stage: Array, credits: int = 100, cores_data: Dictionary = {}, items_data: Dictionary = {}) -> Dictionary:
+	var field = Battlefield.new(3, 20)
+	var bus = EventBus.new()
+	var wallet = Wallet.new(credits, 0)
+	var session = RunSession.new(field, _all_unit_slot(), stage, bus, _units_data(), _enemies_data(), wallet, Balance.new(), cores_data, items_data)
+	return {"session": session, "wallet": wallet, "bus": bus, "field": field}
+
+func test_core_line_equips() -> void:
+	var cores := {"overclock": {"effect": "attack_speed_pct", "value": 15}}
+	var s := _session_with([[]], 100, cores)
+	s["bus"].emit("LineMatched", {"lines": [{"kind": "core", "cells": [0, 1, 2], "symbol_id": "core_overclock"}], "line_count": 1})
+	assert_eq(s["session"].equipped_cores(), ["overclock"], "core terpasang")
+	assert_almost_eq(s["session"].effects().attack_speed_mult, 1.15, 0.0001, "attack speed +15%")
+
+func test_item_line_adds_inventory() -> void:
+	var items := {"credit_chip": {"effect": "gain_credits", "value": 50}}
+	var s := _session_with([[]], 100, {}, items)
+	s["bus"].emit("LineMatched", {"lines": [{"kind": "item", "cells": [0, 1, 2], "symbol_id": "item_credit_chip"}], "line_count": 1})
+	assert_eq(int(s["session"].items().get("credit_chip", 0)), 1, "item masuk inventori")
+
+func test_use_item_spends_and_effects() -> void:
+	var items := {"credit_chip": {"effect": "gain_credits", "value": 50}}
+	var s := _session_with([[]], 100, {}, items)
+	s["session"].add_item("credit_chip")
+	var before: int = s["wallet"].credits()
+	var r = s["session"].use_item("credit_chip")
+	assert_true(r["ok"], "pakai item")
+	assert_eq(s["wallet"].credits(), before + 50, "credits bertambah")
+	assert_false(s["session"].use_item("credit_chip")["ok"], "item habis ditolak")
+
+func test_use_item_rejected_after_run() -> void:
+	var items := {"credit_chip": {"effect": "gain_credits", "value": 50}}
+	var s := _session_with([[]], 100, {}, items)
+	s["session"].add_item("credit_chip")
+	s["session"].step(0.1)  # stage kosong -> selesai
+	assert_true(s["session"].is_won(), "run selesai")
+	assert_false(s["session"].use_item("credit_chip")["ok"], "item ditolak setelah selesai")
+
+func test_core_line_does_not_star_unit() -> void:
+	var cores := {"overclock": {"effect": "attack_speed_pct", "value": 15}}
+	var s := _session_with([[]], 100, cores)
+	s["bus"].emit("LineMatched", {"lines": [
+		{"kind": "unit", "cells": [0, 1, 2], "symbol_id": "unit_grunt"},
+		{"kind": "core", "cells": [3, 4, 5], "symbol_id": "core_overclock"},
+	], "line_count": 2})
+	var units = s["session"].units()
+	assert_eq(units.size(), 1, "satu unit")
+	assert_eq(units[0].stars, 1, "garis core tidak menaikkan bintang")
+
+func test_overclock_applies_to_existing_and_new_units() -> void:
+	var cores := {"overclock": {"effect": "attack_speed_pct", "value": 50}}
+	var s := _session_with([[]], 100, cores)
+	s["bus"].emit("LineMatched", {"lines": [{"kind": "unit", "cells": [0, 1, 2], "symbol_id": "unit_grunt"}], "line_count": 1})
+	var u0 = s["session"].units()[0]
+	var base_speed: float = u0.atk_speed
+	s["bus"].emit("LineMatched", {"lines": [{"kind": "core", "cells": [0, 1, 2], "symbol_id": "core_overclock"}], "line_count": 1})
+	assert_almost_eq(u0.atk_speed, base_speed * 1.5, 0.0001, "unit lama +50%")
+	s["bus"].emit("LineMatched", {"lines": [{"kind": "unit", "cells": [0, 1, 2], "symbol_id": "unit_grunt"}], "line_count": 1})
+	var new_unit = s["session"].units()[1]
+	assert_almost_eq(new_unit.atk_speed, base_speed * 1.5, 0.0001, "unit baru +50%")
+
+func test_absorb_bonus_increases_stats() -> void:
+	var cores := {"absorb_matrix": {"effect": "absorb_bonus_pct", "value": 50}}
+	var s := _session_with([[]], 100, cores)
+	s["bus"].emit("LineMatched", {"lines": [{"kind": "core", "cells": [0, 1, 2], "symbol_id": "core_absorb_matrix"}], "line_count": 1})
+	s["bus"].emit("LineMatched", {"lines": [{"kind": "unit", "cells": [0, 1, 2], "symbol_id": "unit_grunt"}], "line_count": 1})
+	s["bus"].emit("LineMatched", {"lines": [{"kind": "unit", "cells": [0, 1, 2], "symbol_id": "unit_grunt"}], "line_count": 1})
+	var units = s["session"].units()
+	var target = units[0]
+	var hp_before: int = target.hp_max
+	var r = s["session"].absorb(units[1], target)
+	assert_true(r["ok"], "absorb ok")
+	assert_eq(target.hp_max, int(round(float(hp_before) * 1.8)), "absorb bonus 50% -> 1.8x")
