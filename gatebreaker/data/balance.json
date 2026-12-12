@@ -25,7 +25,6 @@
   "sim_base_hp": 300,
   "sim_start_credits": 500,
   "sim_lanes": 3,
-  "sim_board_cap": 6,
   "sim_dt": 0.25,
   "sim_weight_common": 60,
   "sim_weight_rare": 28,

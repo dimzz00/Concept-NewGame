@@ -39,3 +39,14 @@ func test_stage_completable_with_large_base() -> void:
 func test_default_run_wins_some_seeds() -> void:
 	var result = _simulator().run_batch(20, 1000)
 	assert_true(float(result["win_rate"]) >= 0.4, "win_rate >= 0.4 (blocking menjaga lane)")
+
+func test_same_seed_same_result_same_stage() -> void:
+	var a = _simulator().simulate(11, 2000, 0, "stage_2")
+	var b = _simulator().simulate(11, 2000, 0, "stage_2")
+	assert_eq(a["won"], b["won"], "won deterministik")
+	assert_eq(a["wave"], b["wave"], "wave deterministik")
+
+func test_batch_per_stage() -> void:
+	var r = _simulator().run_batch(5, 100, "stage_2")
+	assert_eq(int(r["runs"]), 5, "5 run")
+	assert_true(float(r["win_rate"]) >= 0.0 and float(r["win_rate"]) <= 1.0, "win_rate valid")
