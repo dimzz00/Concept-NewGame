@@ -47,6 +47,7 @@ func _ready() -> void:
 	_slot.spin_pressed.connect(_on_spin)
 	_slot.absorb_pressed.connect(_on_absorb)
 	_slot.item_used.connect(_on_item_used)
+	_slot.skill_used.connect(_on_skill_used)
 	_result.back_pressed.connect(_on_back)
 	_refresh()
 
@@ -66,7 +67,7 @@ func _process(delta: float) -> void:
 	var session = _ctx["session"]
 	if session.is_won() or session.is_lost():
 		_over = true
-		_result.show_result(session.is_won())
+		_result.show_result(session.is_won(), session.rating())
 		return
 	_accum += delta
 	var steps := 0
@@ -79,12 +80,12 @@ func _process(delta: float) -> void:
 func _refresh() -> void:
 	_hud.refresh(_vm.hud())
 	_lanes.refresh(_vm.lanes(), LANE_LENGTH)
-	_slot.refresh(_vm.board(), int(_ctx["session"].spin_cost()), _ctx["session"].can_spin(), _ctx["session"].bench().size(), _vm.loadout())
+	_slot.refresh(_vm.board(), int(_ctx["session"].spin_cost()), _ctx["session"].can_spin(), _ctx["session"].bench().size(), _vm.loadout(), _ctx["session"].skills_state())
 
 func _on_spin() -> void:
 	var r = _ctx["session"].spin()
 	if r["ok"]:
-		_vm.set_board(r["value"]["board"])
+		_vm.set_board(_ctx["session"].last_board())
 	_refresh()
 
 func _on_absorb() -> void:
@@ -101,4 +102,9 @@ func _on_back() -> void:
 
 func _on_item_used(item_id: String) -> void:
 	_ctx["session"].use_item(item_id)
+	_refresh()
+
+func _on_skill_used(skill_id: String) -> void:
+	_ctx["session"].use_skill(skill_id)
+	_vm.set_board(_ctx["session"].last_board())
 	_refresh()

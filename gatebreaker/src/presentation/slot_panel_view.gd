@@ -4,6 +4,7 @@ extends Control
 signal spin_pressed
 signal absorb_pressed
 signal item_used(item_id)
+signal skill_used(skill_id)
 
 const Palette = preload("res://src/presentation/palette.gd")
 
@@ -14,6 +15,8 @@ var _bench: Label
 var _cores_label: Label
 var _items_box: HBoxContainer
 var _loadout_sig: String = ""
+var _skills_box: HBoxContainer
+var _skills_sig: String = ""
 
 func _ready() -> void:
 	var root := VBoxContainer.new()
@@ -54,8 +57,10 @@ func _ready() -> void:
 	root.add_child(_cores_label)
 	_items_box = HBoxContainer.new()
 	root.add_child(_items_box)
+	_skills_box = HBoxContainer.new()
+	root.add_child(_skills_box)
 
-func refresh(board: Array, cost: int, can_spin: bool, bench_size: int, loadout: Dictionary = {}) -> void:
+func refresh(board: Array, cost: int, can_spin: bool, bench_size: int, loadout: Dictionary = {}, skills_state: Array = []) -> void:
 	if _cost == null:
 		return
 	for i in range(_cells.size()):
@@ -67,6 +72,29 @@ func refresh(board: Array, cost: int, can_spin: bool, bench_size: int, loadout: 
 	_cost.text = "biaya %d" % cost
 	_bench.text = "bench %d" % bench_size
 	_refresh_loadout(loadout)
+	_refresh_skills(skills_state)
+
+func _refresh_skills(skills_state: Array) -> void:
+	if _skills_box == null:
+		return
+	var sig := str(skills_state)
+	if sig == _skills_sig:
+		return
+	_skills_sig = sig
+	for child in _skills_box.get_children():
+		_skills_box.remove_child(child)
+		child.queue_free()
+	for s in skills_state:
+		var b := Button.new()
+		var is_ready := bool(s.get("ready", false))
+		var label := str(s.get("name", s.get("id", "")))
+		if not is_ready:
+			label += " (%.1fs)" % float(s.get("cooldown", 0.0))
+		b.text = label
+		b.disabled = not is_ready
+		var sid := str(s.get("id", ""))
+		b.pressed.connect(func(): skill_used.emit(sid))
+		_skills_box.add_child(b)
 
 func _refresh_loadout(loadout: Dictionary) -> void:
 	var sig := str(loadout)

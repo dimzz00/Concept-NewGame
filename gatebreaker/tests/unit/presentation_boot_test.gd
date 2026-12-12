@@ -29,3 +29,12 @@ func test_view_scripts_parse() -> void:
 		"res://src/presentation/result_overlay.gd",
 	]:
 		assert_true(load(p) != null, p + " parse")
+
+func test_slot_panel_has_skill_signal() -> void:
+	var SlotPanelView = load("res://src/presentation/slot_panel_view.gd")
+	var v = SlotPanelView.new()
+	var got := [""]
+	v.skill_used.connect(func(id): got[0] = id)
+	v.skill_used.emit("airstrike")
+	assert_eq(got[0], "airstrike", "signal skill_used")
+	v.free()

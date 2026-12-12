@@ -24,6 +24,6 @@ func _ready() -> void:
 	btn.pressed.connect(func(): back_pressed.emit())
 	v.add_child(btn)
 
-func show_result(won: bool) -> void:
-	_label.text = "MENANG" if won else "KALAH"
+func show_result(won: bool, stars: int = 0) -> void:
+	_label.text = ("MENANG " + "★".repeat(stars)) if won else "KALAH"
 	visible = true
