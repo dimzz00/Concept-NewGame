@@ -10,6 +10,7 @@
   "judgement_waves": [6, 11],
   "judgement_energy_bonus": 5,
   "jackpot_credit_bonus": 25,
+  "intel_credit_divisor": 400,
   "contact_distance": 0.5,
   "enemy_atk_speed": 1.0,
   "run_base_hp": 160,
