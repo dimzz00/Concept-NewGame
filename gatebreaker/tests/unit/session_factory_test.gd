@@ -34,3 +34,14 @@ func test_run_weights_present() -> void:
 	var doc = DataLoader.load_json("res://data/balance.json")["value"]
 	assert_true(doc.has("run_weight_common"), "ada run_weight_common (terpisah dari sim_*)")
 	assert_true(doc.has("run_weight_void"), "ada run_weight_void")
+
+func test_pool_includes_effect_cores_and_items() -> void:
+	var catalog = ContentCatalog.new()
+	catalog.load_all()
+	var pool = SessionFactory.build_symbols(catalog, Balance.new())
+	var ids := []
+	for s in pool:
+		ids.append(s.id)
+	assert_true(ids.has("core_overclock"), "core ber-effect masuk pool")
+	assert_true(ids.has("item_credit_chip"), "item ber-effect masuk pool")
+	assert_false(ids.has("core_volatile"), "core tanpa effect tidak masuk pool")

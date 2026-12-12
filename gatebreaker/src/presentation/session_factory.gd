@@ -17,8 +17,8 @@ static func build(catalog, balance, stage_id: String, seed: int) -> Dictionary:
 	var field = Battlefield.new(lanes, base_hp)
 	var bus = EventBus.new()
 	var wallet = Wallet.new(credits, 0)
-	var slot = Slot.new(RngSeeded.new(seed), _build_symbols(catalog, balance), int(balance.get_number("pity_spins", 6)))
-	var session = RunSession.new(field, slot, catalog.stage(stage_id), bus, catalog.units(), catalog.enemies(), wallet, balance)
+	var slot = Slot.new(RngSeeded.new(seed), build_symbols(catalog, balance), int(balance.get_number("pity_spins", 6)))
+	var session = RunSession.new(field, slot, catalog.stage(stage_id), bus, catalog.units(), catalog.enemies(), wallet, balance, catalog.cores(), catalog.items())
 	return {
 		"session": session,
 		"field": field,
@@ -28,8 +28,8 @@ static func build(catalog, balance, stage_id: String, seed: int) -> Dictionary:
 		"unit_cap": RunSession.MAX_BOARD,
 	}
 
-## Pool simbol = seluruh roster berbobot rarity + void (spec §3.4; pola BalanceSimulator).
-static func _build_symbols(catalog, balance) -> Array:
+## Pool simbol = roster berbobot rarity + void + Core/Item ber-`effect` (design §7.5).
+static func build_symbols(catalog, balance) -> Array:
 	var symbols: Array = []
 	var weights := {
 		"common": balance.get_number("run_weight_common", 60.0),
@@ -42,4 +42,14 @@ static func _build_symbols(catalog, balance) -> Array:
 		var rarity := str(units[id].get("rarity", "common"))
 		symbols.append(Symbol.new("unit_" + str(id), "unit", float(weights.get(rarity, 10.0)), rarity))
 	symbols.append(Symbol.new("void", "void", balance.get_number("run_weight_void", 40.0), "common"))
+	var core_weight: float = balance.get_number("run_weight_core", 10.0)
+	var cores: Dictionary = catalog.cores()
+	for id in cores:
+		if cores[id].has("effect"):
+			symbols.append(Symbol.new("core_" + str(id), "core", core_weight, "core"))
+	var item_weight: float = balance.get_number("run_weight_item", 8.0)
+	var items: Dictionary = catalog.items()
+	for id in items:
+		if items[id].has("effect"):
+			symbols.append(Symbol.new("item_" + str(id), "item", item_weight, "item"))
 	return symbols
