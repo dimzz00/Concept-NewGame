@@ -4,3 +4,13 @@ config_version=5
 
 config/name="GATEBREAKER"
 config/features=PackedStringArray("4.4")
+
+[autoload]
+
+Game="*res://src/presentation/game.gd"
+
+[display]
+
+window/size/viewport_width=1080
+window/size/viewport_height=1920
+window/stretch/mode="canvas_items"
