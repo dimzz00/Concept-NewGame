@@ -68,3 +68,24 @@ func test_take_damage_reduces_hp_and_floors_at_zero() -> void:
 
 func test_fresh_unit_is_alive() -> void:
 	assert_false(Unit.new("grunt", _unit_stats(), 0, 2.0).is_dead(), "unit baru hidup")
+
+func test_heal_clamped_to_hp_max() -> void:
+	var u = Unit.new("grunt", _unit_stats(), 0, 1.0)
+	u.take_damage(40)
+	u.heal(1000)
+	assert_eq(u.hp, 100, "heal clamp ke hp_max")
+
+func test_shield_absorbs_before_hp() -> void:
+	var u = Unit.new("grunt", _unit_stats(), 0, 1.0)
+	u.add_shield(30)
+	u.take_damage(50)
+	assert_eq(u.shield, 0, "shield habis dulu")
+	assert_eq(u.hp, 80, "sisa 20 ke hp")
+
+func test_absorb_raises_hp_max() -> void:
+	var u = Unit.new("grunt", _unit_stats(), 0, 1.0)
+	u.absorb_unit()
+	assert_eq(u.hp_max, 120, "hp_max +20%")
+	var u2 = Unit.new("grunt", _unit_stats(), 0, 1.0)
+	u2.absorb_unit(50.0)
+	assert_eq(u2.hp_max, 180, "bonus 50% -> 1.8x")

@@ -8,6 +8,8 @@ var kind: String
 var lane: int
 var x: float
 var hp: int
+var hp_max: int = 1
+var shield: int = 0
 var atk: int
 var atk_speed: float
 var range: float
@@ -23,6 +25,7 @@ func _init(p_kind: String, stats: Dictionary, p_lane: int, p_x: float) -> void:
 	lane = p_lane
 	x = p_x
 	hp = int(stats.get("hp", 1))
+	hp_max = hp
 	atk = int(stats.get("atk", 1))
 	atk_speed = float(stats.get("atk_speed", 1.0))
 	range = float(stats.get("range", 1.0))
@@ -69,17 +72,31 @@ func attack(enemy) -> int:
 	return dealt
 
 ## Menaikkan bintang & stat (dok 07 §B4). Mengembalikan false bila sudah di cap.
-func absorb_unit() -> bool:
+func absorb_unit(bonus_pct: float = 0.0) -> bool:
 	if stars >= MAX_STARS:
 		return false
 	stars += 1
 	absorbed += 1
-	atk = int(round(float(atk) * 1.2))
-	hp = int(round(float(hp) * 1.2))
+	var mult := 1.2 * (1.0 + bonus_pct / 100.0)
+	atk = int(round(float(atk) * mult))
+	hp = int(round(float(hp) * mult))
+	hp_max = int(round(float(hp_max) * mult))
 	return true
 
 func take_damage(amount: int) -> void:
-	hp = maxi(0, hp - amount)
+	var remaining := amount
+	if shield > 0:
+		var absorbed := mini(shield, remaining)
+		shield -= absorbed
+		remaining -= absorbed
+	if remaining > 0:
+		hp = maxi(0, hp - remaining)
+
+func add_shield(amount: int) -> void:
+	shield += maxi(0, amount)
+
+func heal(amount: int) -> void:
+	hp = mini(hp_max, hp + maxi(0, amount))
 
 func is_dead() -> bool:
 	return hp <= 0
