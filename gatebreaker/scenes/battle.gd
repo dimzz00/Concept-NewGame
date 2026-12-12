@@ -29,7 +29,7 @@ func _ready() -> void:
 	add_child(bg)
 
 	_ctx = Game.build_session(STAGE_ID)
-	_vm = BattleViewModel.new(_ctx["session"], _ctx["field"], _ctx["wallet"], _ctx["base_hp_max"], _ctx["unit_cap"], Game.catalog.units(), Game.catalog.enemies())
+	_vm = BattleViewModel.new(_ctx["session"], _ctx["field"], _ctx["wallet"], _ctx["base_hp_max"], _ctx["unit_cap"], Game.catalog.units(), Game.catalog.enemies(), Game.catalog.cores(), Game.catalog.items())
 
 	_hud = HudView.new()
 	_place(_hud, 0.0, 0.0, 1.0, 0.14)
@@ -46,6 +46,7 @@ func _ready() -> void:
 
 	_slot.spin_pressed.connect(_on_spin)
 	_slot.absorb_pressed.connect(_on_absorb)
+	_slot.item_used.connect(_on_item_used)
 	_result.back_pressed.connect(_on_back)
 	_refresh()
 
@@ -78,7 +79,7 @@ func _process(delta: float) -> void:
 func _refresh() -> void:
 	_hud.refresh(_vm.hud())
 	_lanes.refresh(_vm.lanes(), LANE_LENGTH)
-	_slot.refresh(_vm.board(), int(_ctx["session"].spin_cost()), _ctx["session"].can_spin(), _ctx["session"].bench().size())
+	_slot.refresh(_vm.board(), int(_ctx["session"].spin_cost()), _ctx["session"].can_spin(), _ctx["session"].bench().size(), _vm.loadout())
 
 func _on_spin() -> void:
 	var r = _ctx["session"].spin()
@@ -97,3 +98,7 @@ func _on_absorb() -> void:
 
 func _on_back() -> void:
 	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+
+func _on_item_used(item_id: String) -> void:
+	_ctx["session"].use_item(item_id)
+	_refresh()

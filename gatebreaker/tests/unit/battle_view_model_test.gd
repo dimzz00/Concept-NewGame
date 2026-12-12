@@ -71,3 +71,11 @@ func test_fixed_step_deterministic() -> void:
 	assert_eq(a["session"].current_wave(), b["session"].current_wave(), "wave sama")
 	assert_eq(a["session"].units().size(), b["session"].units().size(), "unit sama")
 	assert_eq(a["wallet"].credits(), b["wallet"].credits(), "credits sama")
+
+func test_loadout_reflects_session() -> void:
+	var catalog = ContentCatalog.new()
+	catalog.load_all()
+	var ctx = SessionFactory.build(catalog, Balance.new(), "stage_1", 5)
+	var vm = BattleViewModel.new(ctx["session"], ctx["field"], ctx["wallet"], ctx["base_hp_max"], ctx["unit_cap"], catalog.units(), catalog.enemies(), catalog.cores(), catalog.items())
+	assert_eq(vm.loadout()["cores"].size(), 0, "tanpa core di awal")
+	assert_eq(vm.loadout()["items"].size(), 0, "tanpa item di awal")

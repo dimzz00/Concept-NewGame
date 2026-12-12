@@ -9,9 +9,11 @@ var _base_hp_max: int
 var _unit_cap: int
 var _units_data: Dictionary
 var _enemies_data: Dictionary
+var _cores_data: Dictionary
+var _items_data: Dictionary
 var _board: Array = []
 
-func _init(session, field, wallet, base_hp_max: int, unit_cap: int, units_data: Dictionary = {}, enemies_data: Dictionary = {}) -> void:
+func _init(session, field, wallet, base_hp_max: int, unit_cap: int, units_data: Dictionary = {}, enemies_data: Dictionary = {}, cores_data: Dictionary = {}, items_data: Dictionary = {}) -> void:
 	_session = session
 	_field = field
 	_wallet = wallet
@@ -19,6 +21,8 @@ func _init(session, field, wallet, base_hp_max: int, unit_cap: int, units_data: 
 	_unit_cap = unit_cap
 	_units_data = units_data
 	_enemies_data = enemies_data
+	_cores_data = cores_data
+	_items_data = items_data
 
 func hud() -> Dictionary:
 	return {
@@ -54,3 +58,15 @@ func set_board(board: Array) -> void:
 
 func board() -> Array:
 	return _board
+
+func loadout() -> Dictionary:
+	var cores: Array = []
+	for id in _session.equipped_cores():
+		cores.append({"id": id, "name": str(_cores_data.get(id, {}).get("name", id))})
+	var items: Array = []
+	var inv: Dictionary = _session.items()
+	for id in inv:
+		var count := int(inv[id])
+		if count > 0:
+			items.append({"id": id, "name": str(_items_data.get(id, {}).get("name", id)), "count": count})
+	return {"cores": cores, "items": items}
