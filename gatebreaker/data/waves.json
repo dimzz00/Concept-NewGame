@@ -64,5 +64,146 @@
       { "index": 15, "entries": [
         { "time": 0.0, "lane": 1, "enemy_kind": "gorum" } ] }
     ]
+  },
+  "stage_2": {
+    "waves": [
+      { "index": 1, "entries": [
+        { "time": 0.0, "lane": 0, "enemy_kind": "goblin" },
+        { "time": 1.5, "lane": 1, "enemy_kind": "goblin" },
+        { "time": 3.0, "lane": 2, "enemy_kind": "goblin" },
+        { "time": 4.5, "lane": 0, "enemy_kind": "goblin" } ] },
+      { "index": 2, "entries": [
+        { "time": 0.0, "lane": 0, "enemy_kind": "goblin_archer" },
+        { "time": 1.5, "lane": 1, "enemy_kind": "goblin_archer" },
+        { "time": 3.0, "lane": 2, "enemy_kind": "goblin" },
+        { "time": 4.5, "lane": 0, "enemy_kind": "goblin" } ] },
+      { "index": 3, "entries": [
+        { "time": 0.0, "lane": 0, "enemy_kind": "slime" },
+        { "time": 1.5, "lane": 1, "enemy_kind": "slime" },
+        { "time": 3.0, "lane": 2, "enemy_kind": "slime" },
+        { "time": 4.5, "lane": 0, "enemy_kind": "goblin" } ] },
+      { "index": 4, "entries": [
+        { "time": 0.0, "lane": 0, "enemy_kind": "orc" },
+        { "time": 2.0, "lane": 1, "enemy_kind": "orc" } ] },
+      { "index": 5, "entries": [
+        { "time": 0.0, "lane": 0, "enemy_kind": "orc" },
+        { "time": 1.5, "lane": 1, "enemy_kind": "goblin_archer" },
+        { "time": 3.0, "lane": 2, "enemy_kind": "goblin_archer" } ] },
+      { "index": 6, "entries": [
+        { "time": 0.0, "lane": 0, "enemy_kind": "wyvern" },
+        { "time": 1.5, "lane": 1, "enemy_kind": "wyvern" },
+        { "time": 3.0, "lane": 2, "enemy_kind": "wyvern" } ] },
+      { "index": 7, "entries": [
+        { "time": 0.0, "lane": 0, "enemy_kind": "orc" },
+        { "time": 1.5, "lane": 1, "enemy_kind": "orc" },
+        { "time": 3.0, "lane": 2, "enemy_kind": "orc" } ] },
+      { "index": 8, "entries": [
+        { "time": 0.0, "lane": 0, "enemy_kind": "ogre" },
+        { "time": 1.5, "lane": 1, "enemy_kind": "goblin_archer" },
+        { "time": 3.0, "lane": 2, "enemy_kind": "goblin_archer" } ] },
+      { "index": 9, "entries": [
+        { "time": 0.0, "lane": 0, "enemy_kind": "shaman" },
+        { "time": 1.5, "lane": 1, "enemy_kind": "orc" },
+        { "time": 3.0, "lane": 2, "enemy_kind": "orc" },
+        { "time": 4.5, "lane": 0, "enemy_kind": "orc" } ] },
+      { "index": 10, "entries": [
+        { "time": 0.0, "lane": 0, "enemy_kind": "dark_knight" },
+        { "time": 2.0, "lane": 1, "enemy_kind": "dark_knight" } ] },
+      { "index": 11, "entries": [
+        { "time": 0.0, "lane": 0, "enemy_kind": "wyvern" },
+        { "time": 1.0, "lane": 1, "enemy_kind": "wyvern" },
+        { "time": 2.0, "lane": 2, "enemy_kind": "wyvern" },
+        { "time": 3.0, "lane": 0, "enemy_kind": "wyvern" } ] },
+      { "index": 12, "entries": [
+        { "time": 0.0, "lane": 0, "enemy_kind": "ogre" },
+        { "time": 2.0, "lane": 1, "enemy_kind": "ogre" } ] },
+      { "index": 13, "entries": [
+        { "time": 0.0, "lane": 0, "enemy_kind": "dark_knight" },
+        { "time": 1.5, "lane": 1, "enemy_kind": "dark_knight" },
+        { "time": 3.0, "lane": 2, "enemy_kind": "shaman" } ] },
+      { "index": 14, "entries": [
+        { "time": 0.0, "lane": 0, "enemy_kind": "orc" },
+        { "time": 1.5, "lane": 1, "enemy_kind": "orc" },
+        { "time": 3.0, "lane": 2, "enemy_kind": "orc" },
+        { "time": 4.5, "lane": 0, "enemy_kind": "slime" },
+        { "time": 6.0, "lane": 1, "enemy_kind": "slime" } ] },
+      { "index": 15, "entries": [
+        { "time": 0.0, "lane": 1, "enemy_kind": "gorum" } ] }
+    ]
+  },
+  "stage_3": {
+    "waves": [
+      { "index": 1, "entries": [
+        { "time": 0.0, "lane": 0, "enemy_kind": "goblin_archer" },
+        { "time": 1.5, "lane": 1, "enemy_kind": "goblin_archer" },
+        { "time": 3.0, "lane": 2, "enemy_kind": "goblin_archer" },
+        { "time": 4.5, "lane": 0, "enemy_kind": "goblin" } ] },
+      { "index": 2, "entries": [
+        { "time": 0.0, "lane": 0, "enemy_kind": "orc" },
+        { "time": 1.5, "lane": 1, "enemy_kind": "orc" },
+        { "time": 3.0, "lane": 2, "enemy_kind": "orc" } ] },
+      { "index": 3, "entries": [
+        { "time": 0.0, "lane": 0, "enemy_kind": "ogre" },
+        { "time": 2.0, "lane": 1, "enemy_kind": "ogre" } ] },
+      { "index": 4, "entries": [
+        { "time": 0.0, "lane": 0, "enemy_kind": "dark_knight" },
+        { "time": 1.5, "lane": 1, "enemy_kind": "dark_knight" },
+        { "time": 3.0, "lane": 2, "enemy_kind": "dark_knight" } ] },
+      { "index": 5, "entries": [
+        { "time": 0.0, "lane": 0, "enemy_kind": "orc" },
+        { "time": 1.5, "lane": 1, "enemy_kind": "wyvern" },
+        { "time": 3.0, "lane": 2, "enemy_kind": "orc" },
+        { "time": 4.5, "lane": 0, "enemy_kind": "wyvern" } ] },
+      { "index": 6, "entries": [
+        { "time": 0.0, "lane": 0, "enemy_kind": "wyvern" },
+        { "time": 1.0, "lane": 1, "enemy_kind": "wyvern" },
+        { "time": 2.0, "lane": 2, "enemy_kind": "wyvern" },
+        { "time": 3.0, "lane": 0, "enemy_kind": "wyvern" },
+        { "time": 4.0, "lane": 1, "enemy_kind": "shaman" } ] },
+      { "index": 7, "entries": [
+        { "time": 0.0, "lane": 0, "enemy_kind": "ogre" },
+        { "time": 1.5, "lane": 1, "enemy_kind": "ogre" },
+        { "time": 3.0, "lane": 2, "enemy_kind": "ogre" } ] },
+      { "index": 8, "entries": [
+        { "time": 0.0, "lane": 0, "enemy_kind": "dark_knight" },
+        { "time": 1.5, "lane": 1, "enemy_kind": "dark_knight" },
+        { "time": 3.0, "lane": 2, "enemy_kind": "dark_knight" },
+        { "time": 4.5, "lane": 0, "enemy_kind": "orc" } ] },
+      { "index": 9, "entries": [
+        { "time": 0.0, "lane": 0, "enemy_kind": "shaman" },
+        { "time": 1.5, "lane": 1, "enemy_kind": "orc" },
+        { "time": 3.0, "lane": 2, "enemy_kind": "orc" },
+        { "time": 4.5, "lane": 0, "enemy_kind": "orc" },
+        { "time": 6.0, "lane": 1, "enemy_kind": "shaman" } ] },
+      { "index": 10, "entries": [
+        { "time": 0.0, "lane": 0, "enemy_kind": "dark_knight" },
+        { "time": 1.5, "lane": 1, "enemy_kind": "dark_knight" },
+        { "time": 3.0, "lane": 2, "enemy_kind": "dark_knight" },
+        { "time": 4.5, "lane": 0, "enemy_kind": "dark_knight" } ] },
+      { "index": 11, "entries": [
+        { "time": 0.0, "lane": 0, "enemy_kind": "wyvern" },
+        { "time": 1.0, "lane": 1, "enemy_kind": "wyvern" },
+        { "time": 2.0, "lane": 2, "enemy_kind": "wyvern" },
+        { "time": 3.0, "lane": 0, "enemy_kind": "wyvern" },
+        { "time": 4.0, "lane": 1, "enemy_kind": "wyvern" } ] },
+      { "index": 12, "entries": [
+        { "time": 0.0, "lane": 0, "enemy_kind": "ogre" },
+        { "time": 1.5, "lane": 1, "enemy_kind": "dark_knight" },
+        { "time": 3.0, "lane": 2, "enemy_kind": "ogre" },
+        { "time": 4.5, "lane": 0, "enemy_kind": "dark_knight" } ] },
+      { "index": 13, "entries": [
+        { "time": 0.0, "lane": 0, "enemy_kind": "dark_knight" },
+        { "time": 1.5, "lane": 1, "enemy_kind": "dark_knight" },
+        { "time": 3.0, "lane": 2, "enemy_kind": "dark_knight" },
+        { "time": 4.5, "lane": 0, "enemy_kind": "shaman" } ] },
+      { "index": 14, "entries": [
+        { "time": 0.0, "lane": 0, "enemy_kind": "ogre" },
+        { "time": 1.5, "lane": 1, "enemy_kind": "dark_knight" },
+        { "time": 3.0, "lane": 2, "enemy_kind": "ogre" },
+        { "time": 4.5, "lane": 0, "enemy_kind": "dark_knight" },
+        { "time": 6.0, "lane": 1, "enemy_kind": "shaman" } ] },
+      { "index": 15, "entries": [
+        { "time": 0.0, "lane": 1, "enemy_kind": "gorum" } ] }
+    ]
   }
 }

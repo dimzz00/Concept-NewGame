@@ -56,3 +56,15 @@ func test_contact_distance_within_min_unit_range() -> void:
 	for unit in units:
 		min_range = minf(min_range, float(unit.get("range", 1.0)))
 	assert_true(contact < min_range, "contact_distance < range minimum unit")
+
+func test_three_stages_fifteen_waves() -> void:
+	var waves = DataLoader.load_json("res://data/waves.json")["value"]
+	for stage in ["stage_1", "stage_2", "stage_3"]:
+		assert_true(waves.has(stage), stage + " ada")
+		assert_eq(waves[stage]["waves"].size(), 15, stage + " 15 wave")
+		var last = waves[stage]["waves"][14]["entries"]
+		var has_boss := false
+		for e in last:
+			if str(e["enemy_kind"]) == "gorum":
+				has_boss = true
+		assert_true(has_boss, stage + " boss di wave 15")
