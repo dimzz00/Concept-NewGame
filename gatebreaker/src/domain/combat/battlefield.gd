@@ -5,6 +5,7 @@ var lane_count: int
 var base_hp: int
 var base_hp_max: int
 var _lanes: Array = []
+var _barricade: Dictionary = {}
 
 func _init(p_lane_count: int = 3, p_base_hp: int = 20) -> void:
 	lane_count = p_lane_count
@@ -33,6 +34,17 @@ func damage_base(amount: int) -> void:
 
 func heal_base(amount: int) -> void:
 	base_hp = mini(base_hp_max, base_hp + maxi(0, amount))
+
+func barricade(lane: int, seconds: float) -> void:
+	if lane >= 0 and lane < lane_count and seconds > 0.0:
+		_barricade[lane] = maxf(float(_barricade.get(lane, 0.0)), seconds)
+
+func is_lane_blocked(lane: int) -> bool:
+	return float(_barricade.get(lane, 0.0)) > 0.0
+
+func tick_barricades(dt: float) -> void:
+	for lane in _barricade.keys():
+		_barricade[lane] = maxf(0.0, float(_barricade[lane]) - dt)
 
 func is_base_destroyed() -> bool:
 	return base_hp <= 0

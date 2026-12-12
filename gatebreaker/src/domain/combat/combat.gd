@@ -44,6 +44,7 @@ func is_lost() -> bool:
 
 func step(dt: float) -> void:
 	_elapsed += dt
+	_battlefield.tick_barricades(dt)
 	_spawn_due()
 	_update_units(dt)
 	_remove_dead_enemies()
@@ -85,18 +86,20 @@ func _remove_dead_enemies() -> void:
 ## menyentuh titik kontak lalu serang (bila cooldown siap), selain itu bergerak.
 func _update_enemies(dt: float) -> void:
 	for lane in range(_battlefield.lane_count):
+		var blocked: bool = _battlefield.is_lane_blocked(lane)
 		for enemy in _battlefield.combatants_in_lane(lane).duplicate():
 			enemy.tick(dt)
 			var blocker = _find_blocker(enemy)
 			if blocker == null:
-				enemy.move(dt)
+				if not blocked:
+					enemy.move(dt)
 				continue
 			var contact_x: float = blocker.x + _contact_distance
 			if enemy.x - enemy.speed * dt <= contact_x:
 				enemy.x = contact_x
 				if enemy.ready():
 					enemy.attack(blocker)
-			else:
+			elif not blocked:
 				enemy.move(dt)
 
 ## Unit hidup di lane sama, di depan/arah base musuh (unit.x <= enemy.x), yang

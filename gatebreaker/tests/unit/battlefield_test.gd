@@ -29,3 +29,11 @@ func test_heal_base_clamped_to_max() -> void:
 	field.heal_base(1000)
 	assert_eq(field.base_hp, 20, "heal base clamp ke max")
 	assert_eq(field.base_hp_max, 20, "base_hp_max = nilai awal")
+
+func test_barricade_blocks_and_expires() -> void:
+	var field = Battlefield.new(3, 20)
+	field.barricade(1, 2.0)
+	assert_true(field.is_lane_blocked(1), "lane terblok")
+	assert_false(field.is_lane_blocked(0), "lane lain bebas")
+	field.tick_barricades(3.0)
+	assert_false(field.is_lane_blocked(1), "blok habis")
