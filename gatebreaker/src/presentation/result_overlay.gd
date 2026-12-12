@@ -1,0 +1,27 @@
+extends Control
+## Overlay hasil run: Menang / Kalah + tombol kembali ke menu.
+
+signal back_pressed
+
+var _label: Label
+
+func _ready() -> void:
+	visible = false
+	var bg := ColorRect.new()
+	bg.color = Color(0.0, 0.0, 0.0, 0.6)
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(bg)
+	var v := VBoxContainer.new()
+	v.set_anchors_preset(Control.PRESET_CENTER)
+	add_child(v)
+	_label = Label.new()
+	_label.add_theme_font_size_override("font_size", 64)
+	v.add_child(_label)
+	var btn := Button.new()
+	btn.text = "Kembali ke Menu"
+	btn.pressed.connect(func(): back_pressed.emit())
+	v.add_child(btn)
+
+func show_result(won: bool) -> void:
+	_label.text = "MENANG" if won else "KALAH"
+	visible = true

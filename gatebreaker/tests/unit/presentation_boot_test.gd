@@ -11,3 +11,17 @@ func test_game_builds_session() -> void:
 func test_project_is_portrait() -> void:
 	var cfg = ProjectSettings.get_setting("display/window/size/viewport_height")
 	assert_eq(int(cfg), 1920, "tinggi viewport portrait")
+
+func test_scenes_and_views_load() -> void:
+	for p in ["res://scenes/main_menu.tscn", "res://scenes/battle.tscn"]:
+		var ps = load(p)
+		assert_true(ps != null and ps is PackedScene, p + " termuat sebagai PackedScene")
+
+func test_view_scripts_parse() -> void:
+	for p in [
+		"res://src/presentation/hud_view.gd",
+		"res://src/presentation/lane_view.gd",
+		"res://src/presentation/slot_panel_view.gd",
+		"res://src/presentation/result_overlay.gd",
+	]:
+		assert_true(load(p) != null, p + " parse")
