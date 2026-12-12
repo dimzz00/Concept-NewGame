@@ -1,0 +1,7 @@
+{
+  "upgrades": [
+    { "id": "fortify", "name": "Fortify", "desc": "+Base HP awal tiap run.", "base_cost": 2, "growth": 2, "max_level": 5, "effect": "base_hp_add", "value": 4 },
+    { "id": "logistics", "name": "Logistics", "desc": "+Energy cap tiap run.", "base_cost": 2, "growth": 2, "max_level": 5, "effect": "energy_cap_add", "value": 1 },
+    { "id": "war_chest", "name": "War Chest", "desc": "+Credits awal tiap run.", "base_cost": 2, "growth": 2, "max_level": 5, "effect": "start_credits_add", "value": 40 }
+  ]
+}

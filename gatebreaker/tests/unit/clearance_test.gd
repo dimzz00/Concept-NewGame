@@ -21,3 +21,9 @@ func test_apply_adds_intel() -> void:
 	assert_eq(gained, 2, "dapat 2 Intel")
 	assert_eq(profile.intel, 5, "Intel ditambahkan")
 	assert_eq(profile.clearance_count, 1, "clearance naik")
+
+func test_min_gain_and_divisor() -> void:
+	var p = PlayerProfile.new()
+	assert_eq(Clearance.apply(p, 4000, 400, 1), 3, "sqrt(10)=3, min 1")
+	var p2 = PlayerProfile.new()
+	assert_eq(Clearance.apply(p2, 100, 400, 1), 1, "min_gain memaksa >=1")

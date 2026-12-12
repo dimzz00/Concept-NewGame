@@ -1,6 +1,7 @@
 extends "res://tests/TestCase.gd"
 
 const DataLoader = preload("res://src/infrastructure/data_loader.gd")
+const ContentCatalog = preload("res://src/domain/content/content_catalog.gd")
 
 func _units() -> Dictionary:
 	return DataLoader.units_by_id(DataLoader.load_json("res://data/units.json")["value"])
@@ -72,3 +73,9 @@ func test_three_stages_fifteen_waves() -> void:
 func test_run_sim_base_hp_aligned() -> void:
 	var bal = DataLoader.load_json("res://data/balance.json")["value"]
 	assert_eq(int(bal.get("run_base_hp", -1)), int(bal.get("sim_base_hp", -2)), "run_base_hp == sim_base_hp (no drift)")
+
+func test_meta_upgrades_present() -> void:
+	var cat = ContentCatalog.new()
+	cat.load_all()
+	assert_true(cat.meta_upgrades().has("fortify"), "fortify ada")
+	assert_true(cat.meta_upgrades().has("logistics"), "logistics ada")

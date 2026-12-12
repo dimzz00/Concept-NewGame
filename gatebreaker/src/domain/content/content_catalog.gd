@@ -8,6 +8,7 @@ var _enemies: Dictionary = {}
 var _cores: Dictionary = {}
 var _items: Dictionary = {}
 var _skills: Dictionary = {}
+var _meta_upgrades: Dictionary = {}
 var _stages: Dictionary = {}
 var _base_path: String
 
@@ -29,13 +30,16 @@ func items() -> Dictionary:
 func skills() -> Dictionary:
 	return _skills
 
+func meta_upgrades() -> Dictionary:
+	return _meta_upgrades
+
 ## Daftar entry-array per wave untuk sebuah stage.
 func stage(id: String) -> Array:
 	return _stages.get(id, [])
 
 func load_all() -> Dictionary:
 	var files := {}
-	for name in ["units", "enemies", "cores", "items", "skills", "waves"]:
+	for name in ["units", "enemies", "cores", "items", "skills", "meta_upgrades", "waves"]:
 		var res = DataLoader.load_json(_base_path + "/" + name + ".json")
 		if not res["ok"]:
 			return {"ok": false, "error": res["error"]}
@@ -45,6 +49,7 @@ func load_all() -> Dictionary:
 	_cores = DataLoader.list_by_id(files["cores"], "cores")
 	_items = DataLoader.list_by_id(files["items"], "items")
 	_skills = DataLoader.list_by_id(files["skills"], "skills")
+	_meta_upgrades = DataLoader.list_by_id(files["meta_upgrades"], "upgrades")
 	_stages = {}
 	var entry_lists: Array = []
 	var problems: Array = []
@@ -60,13 +65,13 @@ func load_all() -> Dictionary:
 			lists.append(entries)
 			entry_lists.append(entries)
 		_stages[stage_id] = lists
-	problems.append_array(validate(_units, _enemies, entry_lists, _cores, _items, _skills))
+	problems.append_array(validate(_units, _enemies, entry_lists, _cores, _items, _skills, _meta_upgrades))
 	if problems.size() > 0:
 		return {"ok": false, "error": "; ".join(problems)}
 	return {"ok": true, "error": ""}
 
 ## Mengembalikan daftar masalah (kosong = valid).
-static func validate(units: Dictionary, enemies: Dictionary, stage_entry_lists: Array, cores: Dictionary = {}, items: Dictionary = {}, skills: Dictionary = {}) -> Array:
+static func validate(units: Dictionary, enemies: Dictionary, stage_entry_lists: Array, cores: Dictionary = {}, items: Dictionary = {}, skills: Dictionary = {}, meta_upgrades: Dictionary = {}) -> Array:
 	var problems: Array = []
 	for id in units:
 		var unit: Dictionary = units[id]
@@ -92,6 +97,11 @@ static func validate(units: Dictionary, enemies: Dictionary, stage_entry_lists: 
 		var skill: Dictionary = skills[id]
 		for key in ["name", "desc", "effect"]:
 			if not skill.has(key):
+				problems.append(str(id) + " missing field " + key)
+	for id in meta_upgrades:
+		var up: Dictionary = meta_upgrades[id]
+		for key in ["name", "desc", "effect"]:
+			if not up.has(key):
 				problems.append(str(id) + " missing field " + key)
 	for entries in stage_entry_lists:
 		for entry in entries:
