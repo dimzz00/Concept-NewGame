@@ -1,0 +1,16 @@
+{
+  "items": [
+    { "id": "reroll_token", "name": "Reroll Token", "desc": "Putar ulang sebagian reel." },
+    { "id": "reel_lock", "name": "Reel Lock", "desc": "Kunci 1 sel saat spin." },
+    { "id": "weight_chip", "name": "Weight Chip", "desc": "Naikkan bobot 1 simbol tipe tertentu." },
+    { "id": "emergency_summon", "name": "Emergency Summon", "desc": "Panggil 1 unit acak gratis." },
+    { "id": "flare", "name": "Flare", "desc": "Tandai semua musuh (kena +damage)." },
+    { "id": "airstrike", "name": "Airstrike", "desc": "Damage area ke jalur musuh." },
+    { "id": "medkit", "name": "Medkit", "desc": "Pulihkan Base/unit." },
+    { "id": "energy_cell", "name": "Energy Cell", "desc": "Isi ulang Energy." },
+    { "id": "credit_chip", "name": "Credit Chip", "desc": "Tambah Credits seketika." },
+    { "id": "magnet", "name": "Magnet", "desc": "Tarik semua Item/Core yang tergeletak." },
+    { "id": "prism_shard", "name": "Prism Shard", "desc": "Menaikkan pity Prism sedikit." },
+    { "id": "gate_wildcard", "name": "Gate Wildcard", "desc": "Ubah 1 simbol jadi Wildcard." }
+  ]
+}

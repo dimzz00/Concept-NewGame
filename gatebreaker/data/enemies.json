@@ -1,0 +1,11 @@
+{
+  "goblin": { "hp": 40, "atk": 5, "armor": 0, "speed": 1.0, "is_flying": false },
+  "goblin_archer": { "hp": 35, "atk": 6, "armor": 0, "speed": 0.9, "is_flying": false },
+  "orc": { "hp": 120, "atk": 12, "armor": 3, "speed": 0.6, "is_flying": false },
+  "slime": { "hp": 60, "atk": 4, "armor": 1, "speed": 0.8, "is_flying": false },
+  "wyvern": { "hp": 30, "atk": 6, "armor": 0, "speed": 1.6, "is_flying": true },
+  "shaman": { "hp": 70, "atk": 8, "armor": 0, "speed": 0.7, "is_flying": false },
+  "ogre": { "hp": 220, "atk": 20, "armor": 6, "speed": 0.5, "is_flying": false },
+  "dark_knight": { "hp": 160, "atk": 18, "armor": 8, "speed": 0.9, "is_flying": false },
+  "gorum": { "hp": 900, "atk": 30, "armor": 10, "speed": 0.4, "is_flying": false }
+}

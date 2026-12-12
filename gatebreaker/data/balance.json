@@ -1,0 +1,21 @@
+{
+  "spin_cost_base": 10,
+  "spin_cost_growth": 0.03,
+  "pity_spins": 6,
+  "credits_per_kill_base": 3,
+  "enemy_hp_growth": 1.10,
+  "energy_cap_base": 10,
+  "jackpot_credit_bonus": 25,
+  "contact_distance": 0.5,
+  "enemy_atk_speed": 1.0,
+  "sim_base_hp": 300,
+  "sim_start_credits": 500,
+  "sim_lanes": 3,
+  "sim_board_cap": 6,
+  "sim_dt": 0.25,
+  "sim_weight_common": 60,
+  "sim_weight_rare": 28,
+  "sim_weight_epic": 10,
+  "sim_weight_prism": 2,
+  "sim_weight_void": 40
+}

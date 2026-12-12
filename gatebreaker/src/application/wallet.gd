@@ -1,0 +1,30 @@
+extends RefCounted
+## Dompet sesi: Credits (spin/belanja) & Energy (skill). Membungkus Dictionary
+## {"credits", "energy"} agar kompatibel dengan SpinUseCase (Plan 01).
+
+var data: Dictionary
+
+func _init(credits_amount: int = 0, energy_amount: int = 0) -> void:
+	data = {"credits": credits_amount, "energy": energy_amount}
+
+func credits() -> int:
+	return int(data.get("credits", 0))
+
+func energy() -> int:
+	return int(data.get("energy", 0))
+
+func can_afford(credits_cost: int, energy_cost: int) -> bool:
+	return credits() >= credits_cost and energy() >= energy_cost
+
+func spend(credits_cost: int, energy_cost: int) -> bool:
+	if not can_afford(credits_cost, energy_cost):
+		return false
+	data["credits"] = credits() - credits_cost
+	data["energy"] = energy() - energy_cost
+	return true
+
+func earn_credits(amount: int) -> void:
+	data["credits"] = credits() + maxi(0, amount)
+
+func earn_energy(amount: int) -> void:
+	data["energy"] = energy() + maxi(0, amount)

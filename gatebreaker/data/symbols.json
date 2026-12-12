@@ -1,0 +1,10 @@
+{
+  "symbols": [
+    { "id": "unit_grunt", "kind": "unit", "weight": 40, "rarity": "common" },
+    { "id": "unit_sniper", "kind": "unit", "weight": 18, "rarity": "rare" },
+    { "id": "item_random", "kind": "item", "weight": 15, "rarity": "common" },
+    { "id": "core_random", "kind": "core", "weight": 8, "rarity": "rare" },
+    { "id": "gate_wild", "kind": "wild", "weight": 4, "rarity": "epic" },
+    { "id": "void", "kind": "void", "weight": 15, "rarity": "common" }
+  ]
+}

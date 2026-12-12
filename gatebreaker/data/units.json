@@ -1,0 +1,16 @@
+{
+  "units": [
+    { "id": "grunt", "name": "Rifleman \"Grunt\"", "faction": "infantry", "rarity": "common", "hp": 120, "atk": 8, "atk_speed": 1.2, "range": 3, "armor": 0, "can_hit_air": false },
+    { "id": "sniper", "name": "Sniper \"Longshot\"", "faction": "infantry", "rarity": "rare", "hp": 70, "atk": 40, "atk_speed": 0.5, "range": 8, "armor": 0, "can_hit_air": false },
+    { "id": "riot", "name": "Breacher \"Riot\"", "faction": "infantry", "rarity": "rare", "hp": 160, "atk": 6, "atk_speed": 1.0, "range": 1, "armor": 2, "can_hit_air": false },
+    { "id": "vital", "name": "Medic \"Vital\"", "faction": "infantry", "rarity": "common", "hp": 90, "atk": 3, "atk_speed": 1.0, "range": 3, "armor": 0, "can_hit_air": false },
+    { "id": "wisp", "name": "Scout Drone \"Wisp\"", "faction": "droid", "rarity": "rare", "hp": 60, "atk": 5, "atk_speed": 1.8, "range": 4, "armor": 0, "can_hit_air": true },
+    { "id": "fang", "name": "Assault Bot \"Fang\"", "faction": "droid", "rarity": "common", "hp": 150, "atk": 12, "atk_speed": 1.0, "range": 1, "armor": 1, "can_hit_air": false },
+    { "id": "aegis", "name": "Shield Bot \"Aegis\"", "faction": "droid", "rarity": "rare", "hp": 220, "atk": 4, "atk_speed": 0.8, "range": 1, "armor": 4, "can_hit_air": false },
+    { "id": "nurse", "name": "Repair Drone \"Nurse\"", "faction": "droid", "rarity": "common", "hp": 80, "atk": 2, "atk_speed": 1.0, "range": 3, "armor": 0, "can_hit_air": false },
+    { "id": "kestrel", "name": "Interceptor \"Kestrel\"", "faction": "mecha", "rarity": "epic", "hp": 110, "atk": 18, "atk_speed": 1.6, "range": 3, "armor": 1, "can_hit_air": true },
+    { "id": "bulwark", "name": "Bastion \"Bulwark\"", "faction": "mecha", "rarity": "epic", "hp": 300, "atk": 20, "atk_speed": 0.7, "range": 3, "armor": 5, "can_hit_air": false },
+    { "id": "hammer", "name": "Artillery \"Hammer\"", "faction": "mecha", "rarity": "epic", "hp": 140, "atk": 45, "atk_speed": 0.35, "range": 10, "armor": 0, "can_hit_air": false },
+    { "id": "arkana", "name": "Arkana", "faction": "prism", "rarity": "prism", "hp": 180, "atk": 30, "atk_speed": 1.0, "range": 6, "armor": 2, "can_hit_air": true }
+  ]
+}

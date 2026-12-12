@@ -1,0 +1,14 @@
+{
+  "cores": [
+    { "id": "overclock", "name": "Overclock Core", "desc": "+X% attack speed untuk semua unit." },
+    { "id": "volatile", "name": "Volatile Core", "desc": "Unit yang mati meledak (AoE)." },
+    { "id": "aegis_grid", "name": "Aegis Grid", "desc": "Semua unit dapat shield tiap awal wave." },
+    { "id": "swarm", "name": "Swarm Core", "desc": "Makin banyak unit sejenis, makin besar bonus." },
+    { "id": "vampiric", "name": "Vampiric Core", "desc": "Lifesteal untuk semua unit." },
+    { "id": "chain", "name": "Chain Core", "desc": "Serangan melompat ke musuh terdekat." },
+    { "id": "cryo", "name": "Cryo Core", "desc": "Serangan memperlambat musuh." },
+    { "id": "jackpot", "name": "Jackpot Core", "desc": "+peluang Prism/Core di slot." },
+    { "id": "absorb_matrix", "name": "Absorb Matrix", "desc": "Absorb memberi bonus tambahan." },
+    { "id": "command_link", "name": "Command Link", "desc": "Aura: unit berdekatan saling buff." }
+  ]
+}
