@@ -9,6 +9,7 @@ const Battlefield = preload("res://src/domain/combat/battlefield.gd")
 const EventBus = preload("res://src/core/event_bus.gd")
 const Wallet = preload("res://src/application/wallet.gd")
 const RunSession = preload("res://src/application/run_session.gd")
+const SymbolPool = preload("res://src/application/symbol_pool.gd")
 
 static func build(catalog, balance, stage_id: String, seed: int) -> Dictionary:
 	var lanes := int(balance.get_number("run_lanes", 3))
@@ -28,28 +29,6 @@ static func build(catalog, balance, stage_id: String, seed: int) -> Dictionary:
 		"unit_cap": RunSession.MAX_BOARD,
 	}
 
-## Pool simbol = roster berbobot rarity + void + Core/Item ber-`effect` (design §7.5).
+## Pool simbol = SymbolPool bersama (unit + void + Core/Item ber-effect).
 static func build_symbols(catalog, balance) -> Array:
-	var symbols: Array = []
-	var weights := {
-		"common": balance.get_number("run_weight_common", 60.0),
-		"rare": balance.get_number("run_weight_rare", 28.0),
-		"epic": balance.get_number("run_weight_epic", 10.0),
-		"prism": balance.get_number("run_weight_prism", 2.0),
-	}
-	var units: Dictionary = catalog.units()
-	for id in units:
-		var rarity := str(units[id].get("rarity", "common"))
-		symbols.append(Symbol.new("unit_" + str(id), "unit", float(weights.get(rarity, 10.0)), rarity))
-	symbols.append(Symbol.new("void", "void", balance.get_number("run_weight_void", 40.0), "common"))
-	var core_weight: float = balance.get_number("run_weight_core", 10.0)
-	var cores: Dictionary = catalog.cores()
-	for id in cores:
-		if cores[id].has("effect"):
-			symbols.append(Symbol.new("core_" + str(id), "core", core_weight, "core"))
-	var item_weight: float = balance.get_number("run_weight_item", 8.0)
-	var items: Dictionary = catalog.items()
-	for id in items:
-		if items[id].has("effect"):
-			symbols.append(Symbol.new("item_" + str(id), "item", item_weight, "item"))
-	return symbols
+	return SymbolPool.build(catalog, balance)
