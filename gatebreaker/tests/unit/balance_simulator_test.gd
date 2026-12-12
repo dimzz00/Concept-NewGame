@@ -50,3 +50,13 @@ func test_batch_per_stage() -> void:
 	var r = _simulator().run_batch(5, 100, "stage_2")
 	assert_eq(int(r["runs"]), 5, "5 run")
 	assert_true(float(r["win_rate"]) >= 0.0 and float(r["win_rate"]) <= 1.0, "win_rate valid")
+
+func test_stage_one_in_target_band() -> void:
+	var r = _simulator().run_batch(40, 1000, "stage_1")
+	var wr := float(r["win_rate"])
+	assert_true(wr >= 0.35 and wr <= 0.65, "stage_1 win-rate ~0.5 (didapat %.2f)" % wr)
+
+func test_stage_three_harder_than_one() -> void:
+	var s1 := float(_simulator().run_batch(40, 1000, "stage_1")["win_rate"])
+	var s3 := float(_simulator().run_batch(40, 1000, "stage_3")["win_rate"])
+	assert_true(s3 < s1, "stage_3 lebih sulit (%.2f < %.2f)" % [s3, s1])
