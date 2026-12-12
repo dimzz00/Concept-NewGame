@@ -124,3 +124,10 @@ func test_enemy_blocked_by_unit_leaves_base_intact() -> void:
 	for _i in range(30):
 		session.step(1.0)
 	assert_eq(field.base_hp, 20, "musuh diblokir -> base utuh")
+
+func test_spin_cost_and_can_spin_exposed() -> void:
+	var s := _session([[]], 100)
+	assert_eq(int(s["session"].spin_cost()), 10, "biaya spin dasar 10")
+	assert_true(s["session"].can_spin(), "cukup kredit -> bisa spin")
+	var broke := _session([[]], 0)
+	assert_false(broke["session"].can_spin(), "kredit 0 -> tak bisa spin")

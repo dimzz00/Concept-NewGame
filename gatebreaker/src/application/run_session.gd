@@ -45,6 +45,12 @@ func bench() -> Array:
 func spin() -> Dictionary:
 	return _spin_use_case.spin()
 
+func spin_cost() -> float:
+	return _spin_use_case.spin_cost()
+
+func can_spin() -> bool:
+	return _spin_use_case.can_spin()
+
 func step(dt: float) -> void:
 	_stage.step(dt)
 
