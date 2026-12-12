@@ -30,3 +30,8 @@ func test_missing_field_rejected() -> void:
 func test_core_and_item_fields_validated() -> void:
 	var problems = ContentCatalog.validate({}, {}, [], {"x": {"name": "X"}}, {"y": {"desc": "Y"}})
 	assert_true(problems.size() >= 2, "core/item tanpa field wajib dilaporkan")
+
+func test_meta_upgrade_invalid_rejected() -> void:
+	var bad := {"fortify": {"name": "F", "desc": "d", "effect": "base_hp_add", "base_cost": 2, "growth": 0.0, "max_level": 5, "value": 4}}
+	var problems = ContentCatalog.validate({}, {}, [], {}, {}, {}, bad)
+	assert_true(problems.size() >= 1, "growth invalid dilaporkan")

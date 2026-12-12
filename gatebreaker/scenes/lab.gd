@@ -39,8 +39,8 @@ func _ready() -> void:
 		var cost: int = meta.cost_for_next(lvl, id)
 		var row := HBoxContainer.new()
 		var lab := Label.new()
-		lab.text = "%s Lv.%d/%d" % [str(up.get("name", id)), lvl, maxl]
-		lab.custom_minimum_size = Vector2(240, 0)
+		lab.text = "%s Lv.%d/%d\n%s" % [str(up.get("name", id)), lvl, maxl, str(up.get("desc", ""))]
+		lab.custom_minimum_size = Vector2(320, 0)
 		row.add_child(lab)
 		var btn := Button.new()
 		if lvl >= maxl:

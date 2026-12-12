@@ -39,9 +39,13 @@ func configure(p_profile, p_repo) -> void:
 	_repo = p_repo
 	_loaded = true
 
-func save_profile() -> void:
-	if _repo != null and profile != null:
-		_repo.save(profile)
+func save_profile() -> Dictionary:
+	if _repo == null or profile == null:
+		return {"ok": false, "error": "no repo"}
+	var r: Dictionary = _repo.save(profile)
+	if not r.get("ok", false):
+		push_warning("save failed: " + str(r.get("error", "")))
+	return r
 
 func meta_bonuses() -> Dictionary:
 	ensure_loaded()

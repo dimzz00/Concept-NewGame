@@ -103,6 +103,16 @@ static func validate(units: Dictionary, enemies: Dictionary, stage_entry_lists: 
 		for key in ["name", "desc", "effect"]:
 			if not up.has(key):
 				problems.append(str(id) + " missing field " + key)
+		if int(up.get("base_cost", -1)) < 0:
+			problems.append(str(id) + " invalid base_cost")
+		if float(up.get("growth", 0.0)) <= 0.0:
+			problems.append(str(id) + " invalid growth")
+		if int(up.get("max_level", 0)) < 1:
+			problems.append(str(id) + " invalid max_level")
+		if int(up.get("value", 0)) <= 0:
+			problems.append(str(id) + " invalid value")
+		if up.has("effect") and not (str(up["effect"]) in ["base_hp_add", "energy_cap_add", "start_credits_add"]):
+			problems.append(str(id) + " unknown effect: " + str(up["effect"]))
 	for entries in stage_entry_lists:
 		for entry in entries:
 			for key in ["time", "lane", "enemy_kind"]:
