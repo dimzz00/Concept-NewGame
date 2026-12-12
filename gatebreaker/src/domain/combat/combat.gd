@@ -16,13 +16,14 @@ var _lane_length: float
 var _contact_distance: float
 var _enemy_atk_speed: float
 var _effects
+var _buffs
 var _elapsed: float = 0.0
 var _won: bool = false
 var _lost: bool = false
 var _lost_emitted: bool = false
 var _won_emitted: bool = false
 
-func _init(battlefield, units: Array, wave, bus, enemies_data: Dictionary, lane_length: float = 10.0, contact_distance: float = 0.5, enemy_atk_speed: float = 1.0, effects = null) -> void:
+func _init(battlefield, units: Array, wave, bus, enemies_data: Dictionary, lane_length: float = 10.0, contact_distance: float = 0.5, enemy_atk_speed: float = 1.0, effects = null, buffs = null) -> void:
 	_battlefield = battlefield
 	_units = units
 	_wave = wave
@@ -32,6 +33,7 @@ func _init(battlefield, units: Array, wave, bus, enemies_data: Dictionary, lane_
 	_contact_distance = contact_distance
 	_enemy_atk_speed = enemy_atk_speed
 	_effects = effects
+	_buffs = buffs
 
 func elapsed() -> float:
 	return _elapsed
@@ -71,7 +73,8 @@ func _update_units(dt: float) -> void:
 				live.append(enemy)
 		var target = unit.select_target(live)
 		if target != null:
-			var dealt: int = unit.attack(target)
+			var speed_mult: float = _buffs.attack_speed() if _buffs != null else 1.0
+			var dealt: int = unit.attack(target, speed_mult)
 			if _effects != null and _effects.lifesteal_pct > 0.0:
 				unit.heal(int(round(float(dealt) * _effects.lifesteal_pct / 100.0)))
 

@@ -162,3 +162,13 @@ func test_barricade_stops_enemy_movement() -> void:
 	s["combat"].step(1.0)
 	var x1: float = s["field"].combatants_in_lane(0)[0].x
 	assert_almost_eq(x1, x0, 0.0001, "musuh berhenti saat lane terblok")
+
+func test_buff_speeds_up_attacks() -> void:
+	var RunBuffs = preload("res://src/domain/effects/run_buffs.gd")
+	var buffs = RunBuffs.new()
+	buffs.apply_overclock(2.0, 5.0)
+	var u = Unit.new("grunt", {"hp": 100, "atk": 10, "atk_speed": 1.0, "range": 10.0, "armor": 0}, 0, 1.0)
+	var field = Battlefield.new(3, 100)
+	var combat = Combat.new(field, [u], Wave.new([{"time": 0.0, "lane": 0, "enemy_kind": "tank"}]), EventBus.new(), ENEMIES, 10.0, 0.5, 1.0, null, buffs)
+	combat.step(0.1)
+	assert_almost_eq(u.cooldown, 0.5, 0.0001, "cooldown terpangkas buff 2x")

@@ -102,3 +102,17 @@ func test_wave_shield_applied() -> void:
 	var units: Array = [unit]
 	var stage = StageRunner.new(Battlefield.new(3, 20), units, [[]], EventBus.new(), ENEMIES, 0.5, 1.0, eff)
 	assert_eq(unit.shield, 20, "shield awal wave")
+
+func test_judgement_events() -> void:
+	var got := [0]
+	var cleared := [0]
+	var bus = EventBus.new()
+	bus.subscribe("JudgementWave", func(_p): got[0] += 1)
+	bus.subscribe("JudgementCleared", func(_p): cleared[0] += 1)
+	var stage = StageRunner.new(Battlefield.new(3, 20), [_strong_unit()],
+		[[{"time": 0.0, "lane": 0, "enemy_kind": "goblin"}], [{"time": 0.0, "lane": 0, "enemy_kind": "goblin"}]],
+		bus, ENEMIES, 0.5, 1.0, null, null, [2])
+	for _i in range(40):
+		stage.step(1.0)
+	assert_eq(got[0], 1, "JudgementWave sekali")
+	assert_eq(cleared[0], 1, "JudgementCleared sekali")
