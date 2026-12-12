@@ -21,6 +21,7 @@ var _result
 var _banner: Label
 var _accum := 0.0
 var _over := false
+var _clearance_done := false
 
 func _ready() -> void:
 	var bg := ColorRect.new()
@@ -80,7 +81,12 @@ func _process(delta: float) -> void:
 	var session = _ctx["session"]
 	if session.is_won() or session.is_lost():
 		_over = true
-		_result.show_result(session.is_won(), session.rating())
+		var intel := 0
+		if not _clearance_done:
+			_clearance_done = true
+			if session.clearance_eligible():
+				intel = Game.clearance(session.total_credits_earned())
+		_result.show_result(session.is_won(), session.rating(), intel)
 		return
 	_accum += delta
 	var steps := 0
