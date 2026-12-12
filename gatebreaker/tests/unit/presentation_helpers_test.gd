@@ -12,8 +12,8 @@ func test_palette_unknown_falls_back() -> void:
 	assert_eq(Palette.get_color("nope").to_html(false), "e9eef4", "fallback text_primary")
 
 func test_faction_colors() -> void:
-	assert_eq(Faction.color_for_faction("Mecha").to_html(false), "9b6bff", "mecha ungu")
-	assert_eq(Faction.color_for_faction("Infantri").to_html(false), "ff9e3d", "infantri amber")
+	assert_eq(Faction.color_for_faction("mecha").to_html(false), "9b6bff", "mecha ungu")
+	assert_eq(Faction.color_for_faction("infantry").to_html(false), "ff9e3d", "infantry amber")
 	assert_eq(Faction.color_for_faction("???").to_html(false), "ff3d7f", "default isekai")
 
 func test_fmt_short() -> void:

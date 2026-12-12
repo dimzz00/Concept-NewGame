@@ -12,6 +12,10 @@ func test_project_is_portrait() -> void:
 	var cfg = ProjectSettings.get_setting("display/window/size/viewport_height")
 	assert_eq(int(cfg), 1920, "tinggi viewport portrait")
 
+func test_portrait_orientation_enforced() -> void:
+	var o = ProjectSettings.get_setting("display/window/handheld/orientation")
+	assert_eq(int(o), 1, "orientasi handheld = portrait")
+
 func test_scenes_and_views_load() -> void:
 	for p in ["res://scenes/main_menu.tscn", "res://scenes/battle.tscn"]:
 		var ps = load(p)

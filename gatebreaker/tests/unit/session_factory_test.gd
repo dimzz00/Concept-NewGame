@@ -3,6 +3,7 @@ extends "res://tests/TestCase.gd"
 const ContentCatalog = preload("res://src/domain/content/content_catalog.gd")
 const Balance = preload("res://src/infrastructure/balance.gd")
 const SessionFactory = preload("res://src/presentation/session_factory.gd")
+const DataLoader = preload("res://src/infrastructure/data_loader.gd")
 
 func _ctx(stage: String, seed: int = 7):
 	var catalog = ContentCatalog.new()
@@ -28,3 +29,8 @@ func test_same_seed_same_board() -> void:
 func test_unknown_stage_no_crash() -> void:
 	var ctx = _ctx("nope")
 	assert_true(ctx["session"] != null, "stage tak dikenal tetap membangun")
+
+func test_run_weights_present() -> void:
+	var doc = DataLoader.load_json("res://data/balance.json")["value"]
+	assert_true(doc.has("run_weight_common"), "ada run_weight_common (terpisah dari sim_*)")
+	assert_true(doc.has("run_weight_void"), "ada run_weight_void")

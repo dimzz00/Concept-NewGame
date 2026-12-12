@@ -29,7 +29,7 @@ func _ready() -> void:
 	add_child(bg)
 
 	_ctx = Game.build_session(STAGE_ID)
-	_vm = BattleViewModel.new(_ctx["session"], _ctx["field"], _ctx["wallet"], _ctx["base_hp_max"], _ctx["unit_cap"])
+	_vm = BattleViewModel.new(_ctx["session"], _ctx["field"], _ctx["wallet"], _ctx["base_hp_max"], _ctx["unit_cap"], Game.catalog.units(), Game.catalog.enemies())
 
 	_hud = HudView.new()
 	_place(_hud, 0.0, 0.0, 1.0, 0.14)

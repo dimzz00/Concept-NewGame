@@ -15,3 +15,4 @@ Game="*res://src/presentation/game.gd"
 window/size/viewport_width=1080
 window/size/viewport_height=1920
 window/stretch/mode="canvas_items"
+window/handheld/orientation=1

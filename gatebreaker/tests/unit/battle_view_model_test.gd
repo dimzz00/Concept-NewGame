@@ -9,7 +9,7 @@ func _vm(seed: int = 7):
 	var catalog = ContentCatalog.new()
 	catalog.load_all()
 	var ctx = SessionFactory.build(catalog, Balance.new(), "stage_1", seed)
-	return BattleViewModel.new(ctx["session"], ctx["field"], ctx["wallet"], ctx["base_hp_max"], ctx["unit_cap"])
+	return BattleViewModel.new(ctx["session"], ctx["field"], ctx["wallet"], ctx["base_hp_max"], ctx["unit_cap"], catalog.units(), catalog.enemies())
 
 func test_hud_reads_domain() -> void:
 	var h = _vm().hud()
@@ -31,7 +31,7 @@ func test_lane_tokens_match_domain() -> void:
 	var catalog = ContentCatalog.new()
 	catalog.load_all()
 	var ctx = SessionFactory.build(catalog, Balance.new(), "stage_1", 1)
-	var vm = BattleViewModel.new(ctx["session"], ctx["field"], ctx["wallet"], ctx["base_hp_max"], ctx["unit_cap"])
+	var vm = BattleViewModel.new(ctx["session"], ctx["field"], ctx["wallet"], ctx["base_hp_max"], ctx["unit_cap"], catalog.units(), catalog.enemies())
 	for _i in range(30):
 		if ctx["session"].units().size() > 0:
 			break
@@ -39,4 +39,35 @@ func test_lane_tokens_match_domain() -> void:
 	var token_units := 0
 	for lane in vm.lanes():
 		token_units += lane["units"].size()
+		for u in lane["units"]:
+			assert_true(int(u["hp_max"]) > 0, "unit token punya hp_max")
+			assert_true(str(u["faction"]) != "", "unit token punya faction")
 	assert_eq(token_units, ctx["session"].units().size(), "token unit = units() domain")
+
+func test_lane_enemy_tokens_match_domain() -> void:
+	var catalog = ContentCatalog.new()
+	catalog.load_all()
+	var ctx = SessionFactory.build(catalog, Balance.new(), "stage_1", 3)
+	for _i in range(60):
+		ctx["session"].step(1.0 / 30.0)
+	var vm = BattleViewModel.new(ctx["session"], ctx["field"], ctx["wallet"], ctx["base_hp_max"], ctx["unit_cap"], catalog.units(), catalog.enemies())
+	var token_enemies := 0
+	for lane in vm.lanes():
+		token_enemies += lane["enemies"].size()
+	var domain_enemies := 0
+	for i in range(ctx["field"].lane_count):
+		domain_enemies += ctx["field"].combatants_in_lane(i).size()
+	assert_true(domain_enemies > 0, "ada musuh setelah beberapa tick")
+	assert_eq(token_enemies, domain_enemies, "token musuh = combatants_in_lane domain")
+
+func test_fixed_step_deterministic() -> void:
+	var catalog = ContentCatalog.new()
+	catalog.load_all()
+	var a = SessionFactory.build(catalog, Balance.new(), "stage_1", 99)
+	var b = SessionFactory.build(catalog, Balance.new(), "stage_1", 99)
+	for _i in range(300):
+		a["session"].step(1.0 / 30.0)
+		b["session"].step(1.0 / 30.0)
+	assert_eq(a["session"].current_wave(), b["session"].current_wave(), "wave sama")
+	assert_eq(a["session"].units().size(), b["session"].units().size(), "unit sama")
+	assert_eq(a["wallet"].credits(), b["wallet"].credits(), "credits sama")

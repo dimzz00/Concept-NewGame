@@ -7,14 +7,18 @@ var _field
 var _wallet
 var _base_hp_max: int
 var _unit_cap: int
+var _units_data: Dictionary
+var _enemies_data: Dictionary
 var _board: Array = []
 
-func _init(session, field, wallet, base_hp_max: int, unit_cap: int) -> void:
+func _init(session, field, wallet, base_hp_max: int, unit_cap: int, units_data: Dictionary = {}, enemies_data: Dictionary = {}) -> void:
 	_session = session
 	_field = field
 	_wallet = wallet
 	_base_hp_max = base_hp_max
 	_unit_cap = unit_cap
+	_units_data = units_data
+	_enemies_data = enemies_data
 
 func hud() -> Dictionary:
 	return {
@@ -34,11 +38,14 @@ func lanes() -> Array:
 		for e in _field.combatants_in_lane(lane):
 			if e.is_dead():
 				continue
-			enemies.append({"kind": e.kind, "x": e.x, "hp": e.hp, "flying": e.is_flying})
+			var e_max := int(_enemies_data.get(e.kind, {}).get("hp", e.hp))
+			enemies.append({"kind": e.kind, "x": e.x, "hp": e.hp, "hp_max": e_max, "flying": e.is_flying, "faction": "isekai"})
 		var units: Array = []
 		for u in _session.units():
 			if u.lane == lane and not u.is_dead():
-				units.append({"kind": u.kind, "x": u.x, "hp": u.hp})
+				var u_stats: Dictionary = _units_data.get(u.kind, {})
+				var u_max := int(u_stats.get("hp", u.hp))
+				units.append({"kind": u.kind, "x": u.x, "hp": u.hp, "hp_max": u_max, "faction": str(u_stats.get("faction", ""))})
 		out.append({"index": lane, "enemies": enemies, "units": units})
 	return out
 

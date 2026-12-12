@@ -17,10 +17,13 @@ func _ready() -> void:
 		art.texture = load("res://assets/art/key/key-art.png")
 	add_child(art)
 
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(center)
+
 	var v := VBoxContainer.new()
-	v.set_anchors_preset(Control.PRESET_CENTER)
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
-	add_child(v)
+	center.add_child(v)
 
 	var title := Label.new()
 	title.text = "GATEBREAKER"

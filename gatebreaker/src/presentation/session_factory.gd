@@ -32,14 +32,14 @@ static func build(catalog, balance, stage_id: String, seed: int) -> Dictionary:
 static func _build_symbols(catalog, balance) -> Array:
 	var symbols: Array = []
 	var weights := {
-		"common": balance.get_number("sim_weight_common", 60.0),
-		"rare": balance.get_number("sim_weight_rare", 28.0),
-		"epic": balance.get_number("sim_weight_epic", 10.0),
-		"prism": balance.get_number("sim_weight_prism", 2.0),
+		"common": balance.get_number("run_weight_common", 60.0),
+		"rare": balance.get_number("run_weight_rare", 28.0),
+		"epic": balance.get_number("run_weight_epic", 10.0),
+		"prism": balance.get_number("run_weight_prism", 2.0),
 	}
 	var units: Dictionary = catalog.units()
 	for id in units:
 		var rarity := str(units[id].get("rarity", "common"))
 		symbols.append(Symbol.new("unit_" + str(id), "unit", float(weights.get(rarity, 10.0)), rarity))
-	symbols.append(Symbol.new("void", "void", balance.get_number("sim_weight_void", 40.0), "common"))
+	symbols.append(Symbol.new("void", "void", balance.get_number("run_weight_void", 40.0), "common"))
 	return symbols
