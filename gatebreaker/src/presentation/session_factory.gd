@@ -16,9 +16,9 @@ static func build(catalog, balance, stage_id: String, seed: int) -> Dictionary:
 	var credits := int(balance.get_number("run_start_credits", 500))
 	var field = Battlefield.new(lanes, base_hp)
 	var bus = EventBus.new()
-	var wallet = Wallet.new(credits, 0)
+	var wallet = Wallet.new(credits, int(balance.get_number("energy_start", 0)), int(balance.get_number("energy_cap_base", 10)))
 	var slot = Slot.new(RngSeeded.new(seed), build_symbols(catalog, balance), int(balance.get_number("pity_spins", 6)))
-	var session = RunSession.new(field, slot, catalog.stage(stage_id), bus, catalog.units(), catalog.enemies(), wallet, balance, catalog.cores(), catalog.items())
+	var session = RunSession.new(field, slot, catalog.stage(stage_id), bus, catalog.units(), catalog.enemies(), wallet, balance, catalog.cores(), catalog.items(), catalog.skills())
 	return {
 		"session": session,
 		"field": field,
