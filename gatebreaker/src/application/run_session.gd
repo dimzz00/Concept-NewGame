@@ -7,7 +7,9 @@ const SpinUseCase = preload("res://src/application/spin_use_case.gd")
 const SummonService = preload("res://src/application/summon_service.gd")
 const AbsorbService = preload("res://src/application/absorb_service.gd")
 const RunEffects = preload("res://src/domain/effects/run_effects.gd")
+const RunBuffs = preload("res://src/domain/effects/run_buffs.gd")
 const ItemUseCase = preload("res://src/application/item_use_case.gd")
+const SkillUseCase = preload("res://src/application/skill_use_case.gd")
 
 const MAX_BOARD: int = 6
 const MAX_BENCH: int = 3
@@ -29,25 +31,37 @@ var _items: Dictionary = {}
 var _effects
 var _item_use_case
 var _attack_speed_mult: float = 1.0
+var _skills_data: Dictionary
+var _buffs
+var _skill_use_case
+var _units_fallen: int = 0
+var _last_board: Array = []
+var _energy_accum: float = 0.0
 
-func _init(battlefield, slot, waves: Array, bus, units_data: Dictionary, enemies_data: Dictionary, wallet, balance, cores_data: Dictionary = {}, items_data: Dictionary = {}) -> void:
+func _init(battlefield, slot, waves: Array, bus, units_data: Dictionary, enemies_data: Dictionary, wallet, balance, cores_data: Dictionary = {}, items_data: Dictionary = {}, skills_data: Dictionary = {}) -> void:
 	_battlefield = battlefield
 	_bus = bus
 	_wallet = wallet
 	_balance = balance
 	_cores_data = cores_data
 	_items_data = items_data
+	_skills_data = skills_data
 	_units = []
 	_bench = []
+	_buffs = RunBuffs.new()
 	_effects = RunEffects.new([], _cores_data)
+	var judgement: Array = _balance.get_array("judgement_waves", [])
 	_stage = StageRunner.new(battlefield, _units, waves, bus, enemies_data,
-		_balance.get_number("contact_distance", 0.5), _balance.get_number("enemy_atk_speed", 1.0), _effects)
+		_balance.get_number("contact_distance", 0.5), _balance.get_number("enemy_atk_speed", 1.0), _effects, _buffs, judgement)
 	_spin_use_case = SpinUseCase.new(slot, bus, balance, wallet.data)
 	_summon_service = SummonService.new(_units, units_data, bus)
 	_absorb_service = AbsorbService.new(_units, bus)
 	_item_use_case = ItemUseCase.new(wallet, battlefield, _items_data)
+	_skill_use_case = SkillUseCase.new(wallet, battlefield, _buffs, _skills_data, Callable(self, "_free_spin"))
 	_bus.subscribe("LineMatched", _on_line_matched)
 	_bus.subscribe("EnemyKilled", _on_enemy_killed)
+	_bus.subscribe("UnitDied", _on_unit_died)
+	_bus.subscribe("JudgementCleared", _on_judgement_cleared)
 
 func units() -> Array:
 	return _units
@@ -56,7 +70,10 @@ func bench() -> Array:
 	return _bench
 
 func spin() -> Dictionary:
-	return _spin_use_case.spin()
+	var r = _spin_use_case.spin()
+	if r["ok"]:
+		_last_board = r["value"]["board"]
+	return r
 
 func spin_cost() -> float:
 	return _spin_use_case.spin_cost()
@@ -66,6 +83,64 @@ func can_spin() -> bool:
 
 func step(dt: float) -> void:
 	_stage.step(dt)
+	_buffs.tick(dt)
+	_skill_use_case.tick(dt)
+	_regen_energy(dt)
+
+func use_skill(id: String) -> Dictionary:
+	return _skill_use_case.use(id)
+
+func skills_state() -> Array:
+	var out: Array = []
+	for id in _skills_data:
+		var s: Dictionary = _skills_data[id]
+		out.append({
+			"id": id,
+			"name": str(s.get("name", id)),
+			"ready": _skill_use_case.can_use(id),
+			"cooldown": _skill_use_case.cooldown(id),
+			"energy_cost": int(s.get("energy_cost", 0)),
+			"credit_cost": int(s.get("credit_cost", 0)),
+		})
+	return out
+
+func last_board() -> Array:
+	return _last_board
+
+func rating() -> int:
+	if not is_won():
+		return 0
+	var half_ok: bool = _battlefield.base_hp * 2 >= _battlefield.base_hp_max
+	if _units_fallen == 0 and half_ok:
+		return 3
+	if half_ok:
+		return 2
+	return 1
+
+func _free_spin() -> void:
+	var r = _spin_use_case.spin_free()
+	if r["ok"]:
+		_last_board = r["value"]["board"]
+
+func _on_unit_died(_payload: Dictionary) -> void:
+	_units_fallen += 1
+
+func _on_judgement_cleared(_payload: Dictionary) -> void:
+	_wallet.earn_energy(int(_balance.get_number("judgement_energy_bonus", 0)))
+
+func _regen_energy(dt: float) -> void:
+	var rate: float = _balance.get_number("energy_regen_per_sec", 0.0)
+	if rate <= 0.0:
+		return
+	_energy_accum += rate * dt
+	var whole := int(_energy_accum)
+	if whole <= 0:
+		return
+	_energy_accum -= float(whole)
+	var cap := int(_balance.get_number("energy_cap_base", 10))
+	var room: int = cap - int(_wallet.energy())
+	if room > 0:
+		_wallet.earn_energy(mini(whole, room))
 
 func is_won() -> bool:
 	return _stage.is_won()

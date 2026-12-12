@@ -135,11 +135,11 @@ func test_spin_cost_and_can_spin_exposed() -> void:
 	var broke := _session([[]], 0)
 	assert_false(broke["session"].can_spin(), "kredit 0 -> tak bisa spin")
 
-func _session_with(stage: Array, credits: int = 100, cores_data: Dictionary = {}, items_data: Dictionary = {}) -> Dictionary:
+func _session_with(stage: Array, credits: int = 100, cores_data: Dictionary = {}, items_data: Dictionary = {}, skills_data: Dictionary = {}) -> Dictionary:
 	var field = Battlefield.new(3, 20)
 	var bus = EventBus.new()
 	var wallet = Wallet.new(credits, 0)
-	var session = RunSession.new(field, _all_unit_slot(), stage, bus, _units_data(), _enemies_data(), wallet, Balance.new(), cores_data, items_data)
+	var session = RunSession.new(field, _all_unit_slot(), stage, bus, _units_data(), _enemies_data(), wallet, Balance.new(), cores_data, items_data, skills_data)
 	return {"session": session, "wallet": wallet, "bus": bus, "field": field}
 
 func test_core_line_equips() -> void:
@@ -208,3 +208,23 @@ func test_absorb_bonus_increases_stats() -> void:
 	var r = s["session"].absorb(units[1], target)
 	assert_true(r["ok"], "absorb ok")
 	assert_eq(target.hp_max, int(round(float(hp_before) * 1.8)), "absorb bonus 50% -> 1.8x")
+
+func test_energy_regen_reaches_cap() -> void:
+	var s := _session_with([[]], 100, {}, {}, {})
+	for _i in range(300):
+		s["session"].step(0.1)
+	assert_eq(s["wallet"].energy(), 10, "energy regen sampai cap (tidak lewat)")
+
+func test_use_skill_spends_energy_and_cooldown() -> void:
+	var skills := {"airstrike": {"id": "airstrike", "name": "Airstrike", "desc": "x", "effect": "damage_all", "value": 40, "energy_cost": 1, "credit_cost": 0, "cooldown": 5.0}}
+	var s := _session_with([[]], 100, {}, {}, skills)
+	s["wallet"].earn_energy(10)
+	var before: int = s["wallet"].energy()
+	assert_true(s["session"].use_skill("airstrike")["ok"], "skill dipakai")
+	assert_eq(s["wallet"].energy(), before - 1, "energy terpotong")
+	assert_false(s["session"].use_skill("airstrike")["ok"], "cooldown menolak")
+
+func test_rating_tiers() -> void:
+	var s := _session_with([[]], 100)
+	s["session"].step(0.1)
+	assert_eq(s["session"].rating(), 3, "menang, base penuh, tanpa tumbang = 3★")
