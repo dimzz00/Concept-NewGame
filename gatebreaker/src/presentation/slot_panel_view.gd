@@ -88,6 +88,12 @@ func _refresh_skills(skills_state: Array) -> void:
 		var b := Button.new()
 		var is_ready := bool(s.get("ready", false))
 		var label := str(s.get("name", s.get("id", "")))
+		var ec := int(s.get("energy_cost", 0))
+		var cc := int(s.get("credit_cost", 0))
+		if ec > 0:
+			label += " E%d" % ec
+		if cc > 0:
+			label += " C%d" % cc
 		if not is_ready:
 			label += " (%.1fs)" % float(s.get("cooldown", 0.0))
 		b.text = label

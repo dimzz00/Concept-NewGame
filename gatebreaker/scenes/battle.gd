@@ -19,6 +19,7 @@ var _hud
 var _lanes
 var _slot
 var _result
+var _banner: Label
 var _accum := 0.0
 var _over := false
 
@@ -43,6 +44,19 @@ func _ready() -> void:
 	_result = ResultOverlay.new()
 	_place(_result, 0.0, 0.0, 1.0, 1.0)
 	add_child(_result)
+
+	_banner = Label.new()
+	_banner.add_theme_font_size_override("font_size", 48)
+	_banner.add_theme_color_override("font_color", Palette.get_color("gold"))
+	_banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_banner.anchor_left = 0.0
+	_banner.anchor_right = 1.0
+	_banner.anchor_top = 0.12
+	_banner.anchor_bottom = 0.12
+	_banner.offset_bottom = 60.0
+	_banner.visible = false
+	add_child(_banner)
+	_ctx["bus"].subscribe("JudgementWave", _on_judgement_wave)
 
 	_slot.spin_pressed.connect(_on_spin)
 	_slot.absorb_pressed.connect(_on_absorb)
@@ -108,3 +122,8 @@ func _on_skill_used(skill_id: String) -> void:
 	_ctx["session"].use_skill(skill_id)
 	_vm.set_board(_ctx["session"].last_board())
 	_refresh()
+
+func _on_judgement_wave(_payload: Dictionary) -> void:
+	_banner.text = "JUDGEMENT WAVE"
+	_banner.visible = true
+	get_tree().create_timer(1.5).timeout.connect(func(): _banner.visible = false)

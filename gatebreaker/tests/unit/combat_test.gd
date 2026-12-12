@@ -163,6 +163,15 @@ func test_barricade_stops_enemy_movement() -> void:
 	var x1: float = s["field"].combatants_in_lane(0)[0].x
 	assert_almost_eq(x1, x0, 0.0001, "musuh berhenti saat lane terblok")
 
+func test_barricade_stops_flying_enemy() -> void:
+	var s := _setup([], [{"time": 0.0, "lane": 0, "enemy_kind": "wyvern"}], 100)
+	s["field"].barricade(0, 5.0)
+	s["combat"].step(0.001)
+	var x0: float = s["field"].combatants_in_lane(0)[0].x
+	s["combat"].step(1.0)
+	var x1: float = s["field"].combatants_in_lane(0)[0].x
+	assert_almost_eq(x1, x0, 0.0001, "musuh terbang pun berhenti saat lane terblok")
+
 func test_buff_speeds_up_attacks() -> void:
 	var RunBuffs = preload("res://src/domain/effects/run_buffs.gd")
 	var buffs = RunBuffs.new()

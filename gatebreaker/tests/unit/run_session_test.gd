@@ -228,3 +228,26 @@ func test_rating_tiers() -> void:
 	var s := _session_with([[]], 100)
 	s["session"].step(0.1)
 	assert_eq(s["session"].rating(), 3, "menang, base penuh, tanpa tumbang = 3★")
+
+func test_rating_two_stars_with_fallen_unit() -> void:
+	var s := _session_with([[]], 100)
+	s["session"].step(0.1)
+	s["bus"].emit("UnitDied", {"unit_kind": "grunt", "lane": 0})
+	assert_eq(s["session"].rating(), 2, "ada unit tumbang -> maks 2★")
+
+func test_rating_one_star_low_base() -> void:
+	var s := _session_with([[]], 100)
+	s["session"].step(0.1)
+	s["field"].base_hp = 4
+	assert_eq(s["session"].rating(), 1, "base <50% -> 1★")
+
+func test_rating_zero_on_loss() -> void:
+	var s := _session_with([[{"time": 0.0, "lane": 0, "enemy_kind": "goblin"}]], 100)
+	assert_eq(s["session"].rating(), 0, "belum menang -> 0★")
+
+func test_judgement_cleared_adds_energy() -> void:
+	var s := _session_with([[]], 100)
+	var w = s["wallet"]
+	var before: int = w.energy()
+	s["bus"].emit("JudgementCleared", {"wave": 6})
+	assert_eq(w.energy(), before + 5, "bonus energy judgement dari balance")
