@@ -79,3 +79,23 @@ func test_loadout_reflects_session() -> void:
 	var vm = BattleViewModel.new(ctx["session"], ctx["field"], ctx["wallet"], ctx["base_hp_max"], ctx["unit_cap"], catalog.units(), catalog.enemies(), catalog.cores(), catalog.items())
 	assert_eq(vm.loadout()["cores"].size(), 0, "tanpa core di awal")
 	assert_eq(vm.loadout()["items"].size(), 0, "tanpa item di awal")
+
+func test_unit_hp_max_reflects_absorb() -> void:
+	var catalog = ContentCatalog.new()
+	catalog.load_all()
+	var ctx = SessionFactory.build(catalog, Balance.new(), "stage_1", 2)
+	var bus = ctx["bus"]
+	bus.emit("LineMatched", {"lines": [{"kind": "unit", "cells": [0, 1, 2], "symbol_id": "unit_grunt"}], "line_count": 1})
+	bus.emit("LineMatched", {"lines": [{"kind": "unit", "cells": [0, 1, 2], "symbol_id": "unit_grunt"}], "line_count": 1})
+	var session = ctx["session"]
+	var units = session.units()
+	var target = units[0]
+	var before: int = target.hp_max
+	session.absorb(units[1], target)
+	assert_true(target.hp_max > before, "hp_max naik setelah absorb")
+	var vm = BattleViewModel.new(session, ctx["field"], ctx["wallet"], ctx["base_hp_max"], ctx["unit_cap"], catalog.units(), catalog.enemies(), catalog.cores(), catalog.items())
+	var found_max := 0
+	for lane in vm.lanes():
+		for u in lane["units"]:
+			found_max = maxi(found_max, int(u["hp_max"]))
+	assert_eq(found_max, target.hp_max, "view-model memakai unit.hp_max (bukan data)")

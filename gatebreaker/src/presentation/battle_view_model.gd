@@ -48,8 +48,7 @@ func lanes() -> Array:
 		for u in _session.units():
 			if u.lane == lane and not u.is_dead():
 				var u_stats: Dictionary = _units_data.get(u.kind, {})
-				var u_max := int(u_stats.get("hp", u.hp))
-				units.append({"kind": u.kind, "x": u.x, "hp": u.hp, "hp_max": u_max, "faction": str(u_stats.get("faction", ""))})
+				units.append({"kind": u.kind, "x": u.x, "hp": u.hp, "hp_max": u.hp_max, "faction": str(u_stats.get("faction", ""))})
 		out.append({"index": lane, "enemies": enemies, "units": units})
 	return out
 
