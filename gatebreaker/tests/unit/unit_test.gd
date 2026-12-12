@@ -89,3 +89,9 @@ func test_absorb_raises_hp_max() -> void:
 	var u2 = Unit.new("grunt", _unit_stats(), 0, 1.0)
 	u2.absorb_unit(50.0)
 	assert_eq(u2.hp_max, 180, "bonus 50% -> 1.8x")
+
+func test_attack_speed_multiplier_shortens_cooldown() -> void:
+	var u = Unit.new("grunt", {"hp": 100, "atk": 10, "atk_speed": 1.0, "range": 1.0, "armor": 0}, 0, 2.0)
+	var e = Enemy.new("goblin", {"hp": 100, "atk": 1, "armor": 0, "speed": 0.0, "is_flying": false}, 0, 4.0)
+	u.attack(e, 2.0)
+	assert_almost_eq(u.cooldown, 0.5, 0.0001, "mult 2x -> cooldown 0.5")

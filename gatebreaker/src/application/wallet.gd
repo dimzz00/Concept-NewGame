@@ -3,9 +3,11 @@ extends RefCounted
 ## {"credits", "energy"} agar kompatibel dengan SpinUseCase (Plan 01).
 
 var data: Dictionary
+var energy_cap: int
 
-func _init(credits_amount: int = 0, energy_amount: int = 0) -> void:
+func _init(credits_amount: int = 0, energy_amount: int = 0, p_energy_cap: int = 1000000000) -> void:
 	data = {"credits": credits_amount, "energy": energy_amount}
+	energy_cap = p_energy_cap
 
 func credits() -> int:
 	return int(data.get("credits", 0))
@@ -27,4 +29,4 @@ func earn_credits(amount: int) -> void:
 	data["credits"] = credits() + maxi(0, amount)
 
 func earn_energy(amount: int) -> void:
-	data["energy"] = energy() + maxi(0, amount)
+	data["energy"] = mini(energy_cap, energy() + maxi(0, amount))

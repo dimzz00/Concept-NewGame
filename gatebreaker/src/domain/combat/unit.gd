@@ -65,10 +65,10 @@ func select_target(enemies: Array):
 			best = enemy
 	return best
 
-func attack(enemy) -> int:
+func attack(enemy, speed_mult: float = 1.0) -> int:
 	var dealt := Damage.compute(atk, enemy.armor)
 	enemy.take_damage(dealt)
-	cooldown = 1.0 / maxf(0.0001, atk_speed)
+	cooldown = 1.0 / maxf(0.0001, atk_speed * speed_mult)
 	return dealt
 
 ## Menaikkan bintang & stat (dok 07 §B4). Mengembalikan false bila sudah di cap.

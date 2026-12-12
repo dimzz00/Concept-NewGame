@@ -21,3 +21,8 @@ func test_never_negative() -> void:
 	var wallet = Wallet.new(0, 0)
 	assert_false(wallet.spend(100, 0), "tak bisa spend dari saldo kosong")
 	assert_eq(wallet.credits(), 0, "saldo tidak negatif")
+
+func test_energy_capped() -> void:
+	var wallet = Wallet.new(0, 0, 10)
+	wallet.earn_energy(100)
+	assert_eq(wallet.energy(), 10, "energy clamp ke cap")
