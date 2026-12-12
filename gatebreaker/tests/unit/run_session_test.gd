@@ -251,3 +251,13 @@ func test_judgement_cleared_adds_energy() -> void:
 	var before: int = w.energy()
 	s["bus"].emit("JudgementCleared", {"wave": 6})
 	assert_eq(w.energy(), before + 5, "bonus energy judgement dari balance")
+
+func test_clearance_eligible_after_wave_ten() -> void:
+	var waves := []
+	for _i in range(15):
+		waves.append([])
+	var s := _session_with(waves, 100)
+	for _i in range(20):
+		s["session"].step(0.1)
+	assert_true(s["session"].is_finished(), "selesai")
+	assert_true(s["session"].clearance_eligible(), "wave>=10 eligible")

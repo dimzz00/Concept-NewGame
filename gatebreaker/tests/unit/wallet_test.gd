@@ -26,3 +26,9 @@ func test_energy_capped() -> void:
 	var wallet = Wallet.new(0, 0, 10)
 	wallet.earn_energy(100)
 	assert_eq(wallet.energy(), 10, "energy clamp ke cap")
+
+func test_total_earned_tracks_earn() -> void:
+	var wallet = Wallet.new(0, 0)
+	wallet.earn_credits(30)
+	wallet.earn_credits(20)
+	assert_eq(wallet.total_earned_credits(), 50, "total earned akumulatif")

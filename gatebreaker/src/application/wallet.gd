@@ -4,6 +4,7 @@ extends RefCounted
 
 var data: Dictionary
 var energy_cap: int
+var total_earned: int = 0
 
 func _init(credits_amount: int = 0, energy_amount: int = 0, p_energy_cap: int = 1000000000) -> void:
 	data = {"credits": credits_amount, "energy": energy_amount}
@@ -27,6 +28,10 @@ func spend(credits_cost: int, energy_cost: int) -> bool:
 
 func earn_credits(amount: int) -> void:
 	data["credits"] = credits() + maxi(0, amount)
+	total_earned += maxi(0, amount)
+
+func total_earned_credits() -> int:
+	return total_earned
 
 func earn_energy(amount: int) -> void:
 	data["energy"] = mini(energy_cap, energy() + maxi(0, amount))

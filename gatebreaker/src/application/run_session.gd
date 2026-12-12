@@ -148,6 +148,15 @@ func is_won() -> bool:
 func is_lost() -> bool:
 	return _stage.is_lost()
 
+func is_finished() -> bool:
+	return _stage.is_finished()
+
+func total_credits_earned() -> int:
+	return _wallet.total_earned_credits()
+
+func clearance_eligible() -> bool:
+	return is_finished() and current_wave() >= 10
+
 func current_wave() -> int:
 	return _stage.current_wave()
 
