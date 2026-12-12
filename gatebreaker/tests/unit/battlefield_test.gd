@@ -22,3 +22,10 @@ func test_damage_base_and_destroyed() -> void:
 	field.damage_base(20)
 	assert_true(field.is_base_destroyed(), "base hancur saat HP 0")
 	assert_eq(field.base_hp, 0, "HP tidak negatif")
+
+func test_heal_base_clamped_to_max() -> void:
+	var field = Battlefield.new(3, 20)
+	field.damage_base(5)
+	field.heal_base(1000)
+	assert_eq(field.base_hp, 20, "heal base clamp ke max")
+	assert_eq(field.base_hp_max, 20, "base_hp_max = nilai awal")

@@ -3,11 +3,13 @@ extends RefCounted
 
 var lane_count: int
 var base_hp: int
+var base_hp_max: int
 var _lanes: Array = []
 
 func _init(p_lane_count: int = 3, p_base_hp: int = 20) -> void:
 	lane_count = p_lane_count
 	base_hp = p_base_hp
+	base_hp_max = p_base_hp
 	_lanes = []
 	for _i in range(lane_count):
 		_lanes.append([])
@@ -28,6 +30,9 @@ func combatants_in_lane(lane: int) -> Array:
 
 func damage_base(amount: int) -> void:
 	base_hp = maxi(0, base_hp - amount)
+
+func heal_base(amount: int) -> void:
+	base_hp = mini(base_hp_max, base_hp + maxi(0, amount))
 
 func is_base_destroyed() -> bool:
 	return base_hp <= 0
