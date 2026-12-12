@@ -137,7 +137,7 @@ func _regen_energy(dt: float) -> void:
 	if whole <= 0:
 		return
 	_energy_accum -= float(whole)
-	var cap := int(_balance.get_number("energy_cap_base", 10))
+	var cap: int = int(_wallet.energy_cap)
 	var room: int = cap - int(_wallet.energy())
 	if room > 0:
 		_wallet.earn_energy(mini(whole, room))

@@ -138,7 +138,7 @@ func test_spin_cost_and_can_spin_exposed() -> void:
 func _session_with(stage: Array, credits: int = 100, cores_data: Dictionary = {}, items_data: Dictionary = {}, skills_data: Dictionary = {}) -> Dictionary:
 	var field = Battlefield.new(3, 20)
 	var bus = EventBus.new()
-	var wallet = Wallet.new(credits, 0)
+	var wallet = Wallet.new(credits, 0, 10)
 	var session = RunSession.new(field, _all_unit_slot(), stage, bus, _units_data(), _enemies_data(), wallet, Balance.new(), cores_data, items_data, skills_data)
 	return {"session": session, "wallet": wallet, "bus": bus, "field": field}
 
