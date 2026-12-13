@@ -138,7 +138,7 @@ func _update_enemies(dt: float) -> void:
 					enemy.move(dt)
 				continue
 			var contact_x: float = blocker.x + _contact_distance
-			if enemy.x - enemy.speed * dt <= contact_x:
+			if enemy.x - enemy.effective_speed() * dt <= contact_x:
 				enemy.x = contact_x
 				if enemy.ready():
 					enemy.attack(blocker)

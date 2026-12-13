@@ -14,7 +14,7 @@
   "clearance_min_wave": 10,
   "contact_distance": 0.5,
   "enemy_atk_speed": 1.0,
-  "run_base_hp": 160,
+  "run_base_hp": 175,
   "run_start_credits": 500,
   "run_lanes": 3,
   "run_weight_common": 60,
@@ -24,7 +24,7 @@
   "run_weight_void": 40,
   "run_weight_core": 10,
   "run_weight_item": 8,
-  "sim_base_hp": 160,
+  "sim_base_hp": 175,
   "sim_start_credits": 500,
   "sim_lanes": 3,
   "sim_dt": 0.25

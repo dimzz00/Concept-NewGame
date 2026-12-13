@@ -2,6 +2,8 @@ extends RefCounted
 ## Menjalankan satu skill aktif (design §7.3): cek biaya & cooldown, potong biaya,
 ## terapkan efek, lalu set cooldown. Efek data-driven via `effect`.
 
+const Damage = preload("res://src/domain/combat/damage.gd")
+
 var _wallet
 var _field
 var _buffs
@@ -53,7 +55,7 @@ func _damage_all(value: int) -> void:
 	for lane in range(_field.lane_count):
 		for enemy in _field.combatants_in_lane(lane):
 			if not enemy.is_dead():
-				enemy.take_damage(value)
+				enemy.take_damage(Damage.compute(value, enemy.armor, enemy.mark_bonus()))
 
 func _busiest_lane() -> int:
 	var best := 0

@@ -204,3 +204,50 @@ func test_volatile_damages_lane_on_unit_death() -> void:
 	weak.take_damage(100)
 	combat.step(0.1)
 	assert_true(e.hp < 100, "volatile melukai musuh se-lane")
+
+func test_slowed_enemy_delayed_contact() -> void:
+	var blocker = Unit.new("grunt", {"hp": 100000, "atk": 0, "atk_speed": 0.0, "range": 1.0, "armor": 0}, 0, 1.0)
+	var s := _setup([blocker], [{"time": 0.0, "lane": 0, "enemy_kind": "tank"}], 100)
+	s["combat"].step(0.001)
+	var e = s["field"].combatants_in_lane(0)[0]
+	e.x = blocker.x + 0.6
+	e.apply_slow(100.0, 10.0)
+	s["combat"].step(1.0)
+	assert_almost_eq(e.x, blocker.x + 0.6, 0.0001, "slow menunda kontak")
+
+func test_chain_hits_other_enemy() -> void:
+	var RunEffects = preload("res://src/domain/effects/run_effects.gd")
+	var eff = RunEffects.new(["chain"], {"chain": {"effect": "chain_pct", "value": 100}})
+	var u = Unit.new("grunt", {"hp": 100, "atk": 10, "atk_speed": 10.0, "range": 10.0, "armor": 0}, 0, 1.0)
+	var field = Battlefield.new(3, 100)
+	var e1 = Enemy.new("tank", {"hp": 100000, "atk": 5, "armor": 0, "speed": 1.0, "is_flying": false}, 0, 5.0)
+	var e2 = Enemy.new("tank", {"hp": 100000, "atk": 5, "armor": 0, "speed": 1.0, "is_flying": false}, 0, 8.0)
+	field.add_combatant(0, e1)
+	field.add_combatant(0, e2)
+	var combat = Combat.new(field, [u], Wave.new([]), EventBus.new(), ENEMIES, 10.0, 0.5, 1.0, eff)
+	combat.step(0.1)
+	assert_true(e2.hp < 100000, "chain melukai musuh lain")
+
+func test_swarm_scales_with_same_kind() -> void:
+	var RunEffects = preload("res://src/domain/effects/run_effects.gd")
+	var eff = RunEffects.new(["swarm"], {"swarm": {"effect": "swarm_pct", "value": 100}})
+	var u1 = Unit.new("grunt", {"hp": 1000, "atk": 10, "atk_speed": 10.0, "range": 10.0, "armor": 0}, 0, 1.0)
+	var u2 = Unit.new("grunt", {"hp": 1000, "atk": 10, "atk_speed": 10.0, "range": 10.0, "armor": 0}, 0, 1.0)
+	var field = Battlefield.new(3, 100)
+	var e = Enemy.new("tank", {"hp": 100000, "atk": 5, "armor": 0, "speed": 1.0, "is_flying": false}, 0, 5.0)
+	field.add_combatant(0, e)
+	var combat = Combat.new(field, [u1, u2], Wave.new([]), EventBus.new(), ENEMIES, 10.0, 0.5, 1.0, eff)
+	combat.step(0.1)
+	assert_eq(e.hp, 100000 - 40, "swarm +100%/extra: 2 unit x20")
+
+func test_command_link_buffs_lane() -> void:
+	var RunEffects = preload("res://src/domain/effects/run_effects.gd")
+	var eff = RunEffects.new(["command_link"], {"command_link": {"effect": "command_link_pct", "value": 100}})
+	var u1 = Unit.new("grunt", {"hp": 1000, "atk": 10, "atk_speed": 10.0, "range": 10.0, "armor": 0}, 0, 1.0)
+	var u2 = Unit.new("sniper", {"hp": 1000, "atk": 10, "atk_speed": 10.0, "range": 10.0, "armor": 0}, 0, 1.0)
+	var field = Battlefield.new(3, 100)
+	var e = Enemy.new("tank", {"hp": 100000, "atk": 5, "armor": 0, "speed": 1.0, "is_flying": false}, 0, 5.0)
+	field.add_combatant(0, e)
+	var combat = Combat.new(field, [u1, u2], Wave.new([]), EventBus.new(), ENEMIES, 10.0, 0.5, 1.0, eff)
+	combat.step(0.1)
+	assert_eq(e.hp, 100000 - 40, "command link +100%: 2 unit x20")

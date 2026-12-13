@@ -1,6 +1,8 @@
 extends RefCounted
 ## Menjalankan efek satu Item konsumabel (design §7.4). Handler per tipe `effect`.
 
+const Damage = preload("res://src/domain/combat/damage.gd")
+
 var _wallet
 var _field
 var _items_data: Dictionary
@@ -29,7 +31,7 @@ func use(item_id: String) -> Dictionary:
 			for lane in range(_field.lane_count):
 				for enemy in _field.combatants_in_lane(lane):
 					if not enemy.is_dead():
-						enemy.take_damage(int(value))
+						enemy.take_damage(Damage.compute(int(value), enemy.armor, enemy.mark_bonus()))
 		"summon_random":
 			if _on_random_summon.is_valid():
 				_on_random_summon.call()
