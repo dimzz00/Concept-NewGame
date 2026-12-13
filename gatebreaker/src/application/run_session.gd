@@ -10,6 +10,8 @@ const RunEffects = preload("res://src/domain/effects/run_effects.gd")
 const RunBuffs = preload("res://src/domain/effects/run_buffs.gd")
 const ItemUseCase = preload("res://src/application/item_use_case.gd")
 const SkillUseCase = preload("res://src/application/skill_use_case.gd")
+const LineEvaluator = preload("res://src/domain/slot/line_evaluator.gd")
+const RngSeeded = preload("res://src/core/rng_seeded.gd")
 
 const MAX_BOARD: int = 6
 const MAX_BENCH: int = 3
@@ -279,6 +281,93 @@ func _strip_prefix(s: String, prefix: String) -> String:
 	if s.begins_with(prefix):
 		return s.substr(prefix.length())
 	return s
+
+## Reel manipulation callbacks
+func _reroll(k: int) -> void:
+	var indices: Array = []
+	for i in range(min(k, _last_board.size())):
+		if _last_board[i] != null:
+			indices.append(i)
+	if indices.is_empty():
+		return
+	for i in indices:
+		_last_board[i] = _slot.random_symbol()
+	_reevaluate_units(indices)
+
+func _wild(k: int) -> void:
+	var indices: Array = []
+	for i in range(min(k, _last_board.size())):
+		if _last_board[i] != null:
+			indices.append(i)
+	if indices.is_empty():
+		return
+	for i in indices:
+		_last_board[i] = _slot.wild_symbol()
+	_reevaluate_units(indices)
+
+func _lock(k: int) -> void:
+	for i in range(min(k, _last_board.size())):
+		_slot.lock(i)
+
+func _boost_weight(key: String, mult: float) -> void:
+	_slot.add_weight(key, mult)
+
+func _magnet() -> void:
+	var cores_data: Dictionary = _cores_data
+	var items_data: Dictionary = _items_data
+	var cores_list: Array = []
+	for id in _cores_data:
+		if _cores_data[id].has("effect"):
+			cores_list.append(id)
+	var items_list: Array = []
+	for id in _items_data:
+		if _items_data[id].has("effect"):
+			items_list.append(id)
+	if cores_list.is_empty() or items_list.is_empty():
+		return
+	var rng = RngSeeded.new(int(Time.get_ticks_usec()))
+	var core_id: String = str(_cores_data.keys()[rng.randi() % cores_list.size()])
+	var item_id: String = str(_items_data.keys()[rng.randi() % items_list.size()])
+	equip_core(core_id)
+	add_item(item_id)
+
+func _reevaluate_units(changed_indices: Array) -> void:
+	var eval_result := LineEvaluator.evaluate(_last_board)
+	for line in eval_result["lines"]:
+		if line["kind"] != "unit":
+			continue
+		var has_changed := false
+		for cell_idx in line["cells"]:
+			if cell_idx in changed_indices:
+				has_changed = true
+				break
+		if not has_changed:
+			continue
+		var kind := _kind_from_symbol(str(line["symbol_id"]))
+		var cells: Array = line.get("cells", [0])
+		var lane: int = (int(cells[0]) % 3) if not cells.is_empty() else 0
+		_place_unit(kind, lane, 1.0)
+
+
+func _on_item_used(_payload: Dictionary) -> void:
+	var item_id := str(_payload.get("item_id", ""))
+	if item_id == "":
+		return
+	var item: Dictionary = _items_data.get(item_id, {})
+	var effect := str(item.get("effect", ""))
+	match effect:
+		"reroll_cells":
+			_reroll(int(item.get("value", 3)))
+		"lock_cells":
+			_lock(int(item.get("value", 1)))
+		"wild_cells":
+			_wild(int(item.get("value", 1)))
+		"add_weight":
+			_boost_weight(str(item.get("key", "")), float(item.get("value", 0)))
+		"collect_loot":
+			_magnet()
+		_:
+			pass
 
 func _on_enemy_killed(_payload: Dictionary) -> void:
 	_wallet.earn_credits(int(_balance.get_number("credits_per_kill_base", 3)))

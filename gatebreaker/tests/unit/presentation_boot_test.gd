@@ -1,16 +1,13 @@
 extends "res://tests/TestCase.gd"
 
 func test_game_builds_session() -> void:
-	var Game = load("res://src/presentation/game.gd")
 	var PlayerProfile = load("res://src/domain/meta/player_profile.gd")
 	var JsonSaveRepository = load("res://src/infrastructure/json_save_repository.gd")
 	var path := "user://test_boot_%d.json" % Time.get_ticks_usec()
-	var g = Game.new()
-	g.configure(PlayerProfile.new(), JsonSaveRepository.new(path))
-	var ctx = g.build_session("stage_1")
+	Game.configure(PlayerProfile.new(), JsonSaveRepository.new(path))
+	var ctx = Game.build_session("stage_1")
 	assert_true(ctx["session"] != null, "Game membuat sesi")
 	assert_eq(ctx["session"].current_wave(), 1, "mulai wave 1")
-	g.free()
 	DirAccess.remove_absolute(path)
 
 func test_project_is_portrait() -> void:
@@ -36,10 +33,7 @@ func test_view_scripts_parse() -> void:
 		assert_true(load(p) != null, p + " parse")
 
 func test_game_has_selected_stage() -> void:
-	var Game = load("res://src/presentation/game.gd")
-	var g = Game.new()
-	assert_eq(str(g.selected_stage), "stage_1", "default stage_1")
-	g.free()
+	assert_eq(str(Game.selected_stage), "stage_1", "default stage_1")
 
 func test_lab_scene_loads() -> void:
 	var ps = load("res://scenes/lab.tscn")
