@@ -11,6 +11,7 @@
   "judgement_energy_bonus": 5,
   "jackpot_credit_bonus": 25,
   "intel_credit_divisor": 400,
+  "clearance_min_wave": 10,
   "contact_distance": 0.5,
   "enemy_atk_speed": 1.0,
   "run_base_hp": 160,
@@ -26,10 +27,5 @@
   "sim_base_hp": 160,
   "sim_start_credits": 500,
   "sim_lanes": 3,
-  "sim_dt": 0.25,
-  "sim_weight_common": 60,
-  "sim_weight_rare": 28,
-  "sim_weight_epic": 10,
-  "sim_weight_prism": 2,
-  "sim_weight_void": 40
+  "sim_dt": 0.25
 }

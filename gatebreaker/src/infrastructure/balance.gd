@@ -28,5 +28,5 @@ func get_array(path: String, default_value: Array) -> Array:
 			return default_value
 		node = node[part]
 	if typeof(node) == TYPE_ARRAY:
-		return node
+		return node.duplicate()
 	return default_value

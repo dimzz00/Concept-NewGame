@@ -25,7 +25,7 @@ func simulate(seed: int, max_steps: int = 2000, base_hp_override: int = 0, stage
 	while not session.is_won() and not session.is_lost() and steps < max_steps:
 		if session.units().size() < cap and session.can_spin():
 			session.spin()
-		_use_items(session)
+		_use_items(session, field)
 		_use_skills(session, field, cap)
 		_try_absorb(session)
 		session.step(dt)
@@ -49,11 +49,17 @@ func run_batch(count: int, base_seed: int, stage_id: String = "stage_1") -> Dict
 		"avg_wave": float(total_wave) / float(count),
 	}
 
-func _use_items(session) -> void:
+func _use_items(session, field) -> void:
 	var inv: Dictionary = session.items()
+	var enemies := _enemy_count(field)
 	for id in inv.keys():
-		if int(inv[id]) > 0:
-			session.use_item(id)
+		if int(inv[id]) <= 0:
+			continue
+		if id == "airstrike" and enemies <= 0:
+			continue
+		if id == "medkit" and field.base_hp >= field.base_hp_max:
+			continue
+		session.use_item(id)
 
 func _use_skills(session, field, cap: int) -> void:
 	var enemies := _enemy_count(field)

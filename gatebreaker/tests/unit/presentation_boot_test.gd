@@ -2,11 +2,16 @@ extends "res://tests/TestCase.gd"
 
 func test_game_builds_session() -> void:
 	var Game = load("res://src/presentation/game.gd")
+	var PlayerProfile = load("res://src/domain/meta/player_profile.gd")
+	var JsonSaveRepository = load("res://src/infrastructure/json_save_repository.gd")
+	var path := "user://test_boot_%d.json" % Time.get_ticks_usec()
 	var g = Game.new()
+	g.configure(PlayerProfile.new(), JsonSaveRepository.new(path))
 	var ctx = g.build_session("stage_1")
 	assert_true(ctx["session"] != null, "Game membuat sesi")
 	assert_eq(ctx["session"].current_wave(), 1, "mulai wave 1")
 	g.free()
+	DirAccess.remove_absolute(path)
 
 func test_project_is_portrait() -> void:
 	var cfg = ProjectSettings.get_setting("display/window/size/viewport_height")

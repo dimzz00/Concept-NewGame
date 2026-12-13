@@ -6,7 +6,9 @@ var data: Dictionary
 var energy_cap: int
 var total_earned: int = 0
 
-func _init(credits_amount: int = 0, energy_amount: int = 0, p_energy_cap: int = 1000000000) -> void:
+const DEFAULT_ENERGY_CAP: int = 1000000000
+
+func _init(credits_amount: int = 0, energy_amount: int = 0, p_energy_cap: int = DEFAULT_ENERGY_CAP) -> void:
 	data = {"credits": credits_amount, "energy": energy_amount}
 	energy_cap = p_energy_cap
 

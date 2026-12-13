@@ -88,6 +88,8 @@ func step(dt: float) -> void:
 	_regen_energy(dt)
 
 func use_skill(id: String) -> Dictionary:
+	if is_won() or is_lost():
+		return {"ok": false, "error": "run ended"}
 	return _skill_use_case.use(id)
 
 func skills_state() -> Array:
@@ -155,7 +157,7 @@ func total_credits_earned() -> int:
 	return _wallet.total_earned_credits()
 
 func clearance_eligible() -> bool:
-	return is_finished() and current_wave() >= 10
+	return is_finished() and current_wave() >= int(_balance.get_number("clearance_min_wave", 10))
 
 func current_wave() -> int:
 	return _stage.current_wave()
