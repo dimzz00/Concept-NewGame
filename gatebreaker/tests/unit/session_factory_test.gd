@@ -46,6 +46,16 @@ func test_pool_includes_effect_cores_and_items() -> void:
 	assert_true(ids.has("item_credit_chip"), "item ber-effect masuk pool")
 	assert_false(ids.has("item_reroll_token"), "item tanpa effect tidak masuk pool")
 
+func test_pool_includes_remaining_effects() -> void:
+	var catalog = ContentCatalog.new()
+	catalog.load_all()
+	var pool = SessionFactory.build_symbols(catalog, Balance.new())
+	var ids := []
+	for s in pool:
+		ids.append(s.id)
+	for want in ["core_volatile", "core_cryo", "core_chain", "core_swarm", "core_command_link", "core_jackpot", "item_emergency_summon", "item_flare", "item_prism_shard"]:
+		assert_true(ids.has(want), want + " masuk pool")
+
 func test_build_wires_energy_and_skills() -> void:
 	var ctx = _ctx("stage_1")
 	assert_eq(ctx["wallet"].energy(), 5, "energy awal dari balance")
