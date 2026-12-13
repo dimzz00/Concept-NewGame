@@ -37,6 +37,9 @@ var _skill_use_case
 var _units_fallen: int = 0
 var _last_board: Array = []
 var _energy_accum: float = 0.0
+var _slot
+var _units_data: Dictionary
+var _summon_counter: int = 0
 
 func _init(battlefield, slot, waves: Array, bus, units_data: Dictionary, enemies_data: Dictionary, wallet, balance, cores_data: Dictionary = {}, items_data: Dictionary = {}, skills_data: Dictionary = {}) -> void:
 	_battlefield = battlefield
@@ -46,6 +49,8 @@ func _init(battlefield, slot, waves: Array, bus, units_data: Dictionary, enemies
 	_cores_data = cores_data
 	_items_data = items_data
 	_skills_data = skills_data
+	_slot = slot
+	_units_data = units_data
 	_units = []
 	_bench = []
 	_buffs = RunBuffs.new()
@@ -56,7 +61,7 @@ func _init(battlefield, slot, waves: Array, bus, units_data: Dictionary, enemies
 	_spin_use_case = SpinUseCase.new(slot, bus, balance, wallet.data)
 	_summon_service = SummonService.new(_units, units_data, bus)
 	_absorb_service = AbsorbService.new(_units, bus)
-	_item_use_case = ItemUseCase.new(wallet, battlefield, _items_data)
+	_item_use_case = ItemUseCase.new(wallet, battlefield, _items_data, _slot, Callable(self, "_random_summon"))
 	_skill_use_case = SkillUseCase.new(wallet, battlefield, _buffs, _skills_data, Callable(self, "_free_spin"))
 	_bus.subscribe("LineMatched", _on_line_matched)
 	_bus.subscribe("EnemyKilled", _on_enemy_killed)
@@ -187,6 +192,22 @@ func equip_core(id: String) -> void:
 	for u in _bench:
 		u.atk_speed = u.atk_speed * ratio
 	_attack_speed_mult = new_mult
+	var core: Dictionary = _cores_data.get(id, {})
+	if str(core.get("effect", "")) == "jackpot_pct":
+		var jmult := 1.0 + float(core.get("value", 0)) / 100.0
+		_slot.add_weight("core", jmult)
+		_slot.add_weight("item", jmult)
+		_slot.add_weight("prism", jmult)
+
+## Item emergency_summon: panggil unit acak (deterministik) ke papan/bench.
+func _random_summon() -> void:
+	if _units_data.is_empty():
+		return
+	var keys: Array = _units_data.keys()
+	var kind := str(keys[_summon_counter % keys.size()])
+	var lane := _summon_counter % 3
+	_summon_counter += 1
+	_place_unit(kind, lane, 1.0)
 
 func add_item(id: String) -> void:
 	_items[id] = int(_items.get(id, 0)) + 1

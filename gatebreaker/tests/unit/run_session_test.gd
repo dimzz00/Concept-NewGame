@@ -261,3 +261,16 @@ func test_clearance_eligible_after_wave_ten() -> void:
 		s["session"].step(0.1)
 	assert_true(s["session"].is_finished(), "selesai")
 	assert_true(s["session"].clearance_eligible(), "wave>=10 eligible")
+
+func test_jackpot_equips() -> void:
+	var cores := {"jackpot": {"effect": "jackpot_pct", "value": 50}}
+	var s := _session_with([[]], 100, cores)
+	s["bus"].emit("LineMatched", {"lines": [{"kind": "core", "cells": [0, 1, 2], "symbol_id": "core_jackpot"}], "line_count": 1})
+	assert_eq(s["session"].equipped_cores(), ["jackpot"], "jackpot terpasang")
+
+func test_summon_random_item_adds_unit() -> void:
+	var items := {"emergency_summon": {"effect": "summon_random", "value": 0}}
+	var s := _session_with([[]], 100, {}, items)
+	s["session"].add_item("emergency_summon")
+	assert_true(s["session"].use_item("emergency_summon")["ok"], "item dipakai")
+	assert_true(s["session"].units().size() >= 1, "unit dipanggil")
