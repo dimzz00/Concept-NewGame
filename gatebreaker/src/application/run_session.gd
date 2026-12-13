@@ -61,7 +61,7 @@ func _init(battlefield, slot, waves: Array, bus, units_data: Dictionary, enemies
 	_spin_use_case = SpinUseCase.new(slot, bus, balance, wallet.data)
 	_summon_service = SummonService.new(_units, units_data, bus)
 	_absorb_service = AbsorbService.new(_units, bus)
-	_item_use_case = ItemUseCase.new(wallet, battlefield, _items_data, _slot, Callable(self, "_random_summon"))
+	_item_use_case = ItemUseCase.new(wallet, battlefield, _items_data, _slot, {"summon_random": Callable(self, "_random_summon")})
 	_skill_use_case = SkillUseCase.new(wallet, battlefield, _buffs, _skills_data, Callable(self, "_free_spin"))
 	_bus.subscribe("LineMatched", _on_line_matched)
 	_bus.subscribe("EnemyKilled", _on_enemy_killed)
