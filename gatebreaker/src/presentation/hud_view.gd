@@ -26,6 +26,9 @@ func _ready() -> void:
 	_hp = ProgressBar.new()
 	_hp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_hp.show_percentage = false
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = Palette.get_color("danger")
+	_hp.add_theme_stylebox_override("fill", fill)
 	box.add_child(_hp)
 
 func _label() -> Label:
@@ -36,7 +39,7 @@ func _label() -> Label:
 func refresh(h: Dictionary) -> void:
 	if _wave == null:
 		return
-	_wave.text = "Wave %d" % int(h["wave"])
+	_wave.text = "Wave %d/%d" % [int(h["wave"]), int(h.get("wave_total", 0))]
 	_credits.text = "C " + Fmt.short(float(h["credits"]))
 	_energy.text = "E " + Fmt.short(float(h["energy"]))
 	_cap.text = "cap %d/%d" % [int(h["unit_count"]), int(h["unit_cap"])]

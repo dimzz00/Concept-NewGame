@@ -71,6 +71,9 @@ func step(dt: float) -> void:
 func current_wave() -> int:
 	return _index + 1
 
+func wave_total() -> int:
+	return _waves.size()
+
 func is_finished() -> bool:
 	return _finished
 

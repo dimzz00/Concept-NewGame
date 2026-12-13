@@ -160,6 +160,9 @@ func clearance_eligible() -> bool:
 func current_wave() -> int:
 	return _stage.current_wave()
 
+func wave_total() -> int:
+	return _stage.wave_total()
+
 func effects():
 	return _effects
 

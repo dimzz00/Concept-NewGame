@@ -27,6 +27,7 @@ func _init(session, field, wallet, base_hp_max: int, unit_cap: int, units_data: 
 func hud() -> Dictionary:
 	return {
 		"wave": _session.current_wave(),
+		"wave_total": _session.wave_total(),
 		"credits": _wallet.credits(),
 		"energy": _wallet.energy(),
 		"base_hp": _field.base_hp,

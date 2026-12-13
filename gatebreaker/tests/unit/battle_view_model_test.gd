@@ -14,6 +14,7 @@ func _vm(seed: int = 7):
 func test_hud_reads_domain() -> void:
 	var h = _vm().hud()
 	assert_eq(int(h["wave"]), 1, "wave dari session")
+	assert_eq(int(h["wave_total"]), 15, "total wave dari session")
 	assert_eq(int(h["credits"]), 500, "credits dari wallet")
 	assert_eq(int(h["base_hp"]), int(h["base_hp_max"]), "base penuh di awal")
 	assert_eq(int(h["unit_count"]), 0, "belum ada unit")
