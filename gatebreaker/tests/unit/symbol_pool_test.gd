@@ -14,4 +14,4 @@ func test_pool_has_units_cores_items_void() -> void:
 	assert_true(ids.has("void"), "void ada")
 	assert_true(ids.has("core_overclock"), "core ber-effect ada")
 	assert_true(ids.has("item_credit_chip"), "item ber-effect ada")
-	assert_false(ids.has("core_volatile"), "core tanpa effect tidak masuk")
+	assert_false(ids.has("item_reroll_token"), "item tanpa effect tidak masuk")

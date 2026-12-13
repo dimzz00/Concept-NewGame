@@ -44,7 +44,7 @@ func test_pool_includes_effect_cores_and_items() -> void:
 		ids.append(s.id)
 	assert_true(ids.has("core_overclock"), "core ber-effect masuk pool")
 	assert_true(ids.has("item_credit_chip"), "item ber-effect masuk pool")
-	assert_false(ids.has("core_volatile"), "core tanpa effect tidak masuk pool")
+	assert_false(ids.has("item_reroll_token"), "item tanpa effect tidak masuk pool")
 
 func test_build_wires_energy_and_skills() -> void:
 	var ctx = _ctx("stage_1")

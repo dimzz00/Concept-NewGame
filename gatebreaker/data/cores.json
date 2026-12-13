@@ -1,14 +1,14 @@
 {
   "cores": [
     { "id": "overclock", "name": "Overclock Core", "desc": "+X% attack speed untuk semua unit.", "effect": "attack_speed_pct", "value": 15 },
-    { "id": "volatile", "name": "Volatile Core", "desc": "Unit yang mati meledak (AoE)." },
+    { "id": "volatile", "name": "Volatile Core", "desc": "Unit yang mati meledak (AoE).", "effect": "volatile_damage", "value": 10 },
     { "id": "aegis_grid", "name": "Aegis Grid", "desc": "Semua unit dapat shield tiap awal wave.", "effect": "wave_shield", "value": 20 },
-    { "id": "swarm", "name": "Swarm Core", "desc": "Makin banyak unit sejenis, makin besar bonus." },
+    { "id": "swarm", "name": "Swarm Core", "desc": "Makin banyak unit sejenis, makin besar bonus.", "effect": "swarm_pct", "value": 10 },
     { "id": "vampiric", "name": "Vampiric Core", "desc": "Lifesteal untuk semua unit.", "effect": "lifesteal_pct", "value": 10 },
-    { "id": "chain", "name": "Chain Core", "desc": "Serangan melompat ke musuh terdekat." },
-    { "id": "cryo", "name": "Cryo Core", "desc": "Serangan memperlambat musuh." },
-    { "id": "jackpot", "name": "Jackpot Core", "desc": "+peluang Prism/Core di slot." },
+    { "id": "chain", "name": "Chain Core", "desc": "Serangan melompat ke musuh terdekat.", "effect": "chain_pct", "value": 50 },
+    { "id": "cryo", "name": "Cryo Core", "desc": "Serangan memperlambat musuh.", "effect": "cryo_slow_pct", "value": 40, "duration": 2.0 },
+    { "id": "jackpot", "name": "Jackpot Core", "desc": "+peluang Prism/Core di slot.", "effect": "jackpot_pct", "value": 25 },
     { "id": "absorb_matrix", "name": "Absorb Matrix", "desc": "Absorb memberi bonus tambahan.", "effect": "absorb_bonus_pct", "value": 20 },
-    { "id": "command_link", "name": "Command Link", "desc": "Aura: unit berdekatan saling buff." }
+    { "id": "command_link", "name": "Command Link", "desc": "Aura: unit berdekatan saling buff.", "effect": "command_link_pct", "value": 15 }
   ]
 }

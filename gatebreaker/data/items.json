@@ -3,14 +3,14 @@
     { "id": "reroll_token", "name": "Reroll Token", "desc": "Putar ulang sebagian reel." },
     { "id": "reel_lock", "name": "Reel Lock", "desc": "Kunci 1 sel saat spin." },
     { "id": "weight_chip", "name": "Weight Chip", "desc": "Naikkan bobot 1 simbol tipe tertentu." },
-    { "id": "emergency_summon", "name": "Emergency Summon", "desc": "Panggil 1 unit acak gratis." },
-    { "id": "flare", "name": "Flare", "desc": "Tandai semua musuh (kena +damage)." },
+    { "id": "emergency_summon", "name": "Emergency Summon", "desc": "Panggil 1 unit acak gratis.", "effect": "summon_random", "value": 0 },
+    { "id": "flare", "name": "Flare", "desc": "Tandai semua musuh (kena +damage).", "effect": "mark_all", "value": 25, "duration": 5.0 },
     { "id": "airstrike", "name": "Airstrike", "desc": "Damage area ke jalur musuh.", "effect": "damage_all", "value": 40 },
     { "id": "medkit", "name": "Medkit", "desc": "Pulihkan Base/unit.", "effect": "heal_base", "value": 50 },
     { "id": "energy_cell", "name": "Energy Cell", "desc": "Isi ulang Energy.", "effect": "gain_energy", "value": 5 },
     { "id": "credit_chip", "name": "Credit Chip", "desc": "Tambah Credits seketika.", "effect": "gain_credits", "value": 50 },
     { "id": "magnet", "name": "Magnet", "desc": "Tarik semua Item/Core yang tergeletak." },
-    { "id": "prism_shard", "name": "Prism Shard", "desc": "Menaikkan pity Prism sedikit." },
+    { "id": "prism_shard", "name": "Prism Shard", "desc": "Menaikkan pity Prism sedikit.", "effect": "raise_pity", "value": 3 },
     { "id": "gate_wildcard", "name": "Gate Wildcard", "desc": "Ubah 1 simbol jadi Wildcard." }
   ]
 }
