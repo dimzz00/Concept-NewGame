@@ -2,6 +2,7 @@ extends "res://tests/TestCase.gd"
 
 const Battlefield = preload("res://src/domain/combat/battlefield.gd")
 const Unit = preload("res://src/domain/combat/unit.gd")
+const Enemy = preload("res://src/domain/combat/enemy.gd")
 const Wave = preload("res://src/domain/combat/wave.gd")
 const EventBus = preload("res://src/core/event_bus.gd")
 const Combat = preload("res://src/domain/combat/combat.gd")
@@ -181,3 +182,25 @@ func test_buff_speeds_up_attacks() -> void:
 	var combat = Combat.new(field, [u], Wave.new([{"time": 0.0, "lane": 0, "enemy_kind": "tank"}]), EventBus.new(), ENEMIES, 10.0, 0.5, 1.0, null, buffs)
 	combat.step(0.1)
 	assert_almost_eq(u.cooldown, 0.5, 0.0001, "cooldown terpangkas buff 2x")
+
+func test_cryo_slows_target() -> void:
+	var RunEffects = preload("res://src/domain/effects/run_effects.gd")
+	var eff = RunEffects.new(["cryo"], {"cryo": {"effect": "cryo_slow_pct", "value": 50, "duration": 2.0}})
+	var u = Unit.new("grunt", {"hp": 100, "atk": 10, "atk_speed": 10.0, "range": 10.0, "armor": 0}, 0, 1.0)
+	var field = Battlefield.new(3, 100)
+	var combat = Combat.new(field, [u], Wave.new([{"time": 0.0, "lane": 0, "enemy_kind": "tank"}]), EventBus.new(), ENEMIES, 10.0, 0.5, 1.0, eff)
+	combat.step(0.1)
+	assert_true(field.combatants_in_lane(0)[0].effective_speed() < 1.0, "musuh diperlambat")
+
+func test_volatile_damages_lane_on_unit_death() -> void:
+	var RunEffects = preload("res://src/domain/effects/run_effects.gd")
+	var eff = RunEffects.new(["volatile"], {"volatile": {"effect": "volatile_damage", "value": 30}})
+	var weak = Unit.new("grunt", {"hp": 1, "atk": 0, "atk_speed": 0.0, "range": 1.0, "armor": 0}, 0, 1.0)
+	var units: Array = [weak]
+	var field = Battlefield.new(3, 100)
+	var e = Enemy.new("goblin", {"hp": 100, "atk": 5, "armor": 0, "speed": 1.0, "is_flying": false}, 0, 2.0)
+	field.add_combatant(0, e)
+	var combat = Combat.new(field, units, Wave.new([]), EventBus.new(), ENEMIES, 10.0, 0.5, 1.0, eff)
+	weak.take_damage(100)
+	combat.step(0.1)
+	assert_true(e.hp < 100, "volatile melukai musuh se-lane")

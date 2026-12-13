@@ -74,9 +74,48 @@ func _update_units(dt: float) -> void:
 		var target = unit.select_target(live)
 		if target != null:
 			var speed_mult: float = _buffs.attack_speed() if _buffs != null else 1.0
-			var dealt: int = unit.attack(target, speed_mult)
+			var atk_eff: int = int(round(float(unit.atk) * _damage_mult(unit)))
+			var dealt: int = unit.attack(target, speed_mult, atk_eff)
 			if _effects != null and _effects.lifesteal_pct > 0.0:
 				unit.heal(int(round(float(dealt) * _effects.lifesteal_pct / 100.0)))
+			if _effects != null and _effects.cryo_slow_pct > 0.0 and not target.is_dead():
+				target.apply_slow(_effects.cryo_slow_pct, _effects.cryo_duration)
+			if _effects != null and _effects.chain_pct > 0.0:
+				_chain(unit, target, dealt)
+
+## Swarm (per jumlah unit sejenis) & Command Link (per unit se-lane) — live per serangan.
+func _damage_mult(unit) -> float:
+	var mult := 1.0
+	if _effects == null:
+		return mult
+	if _effects.swarm_pct > 0.0:
+		var same := 0
+		for u in _units:
+			if u.kind == unit.kind and not u.is_dead():
+				same += 1
+		mult *= 1.0 + _effects.swarm_pct / 100.0 * float(maxi(0, same - 1))
+	if _effects.command_link_pct > 0.0:
+		var in_lane := 0
+		for u in _units:
+			if u.lane == unit.lane and not u.is_dead():
+				in_lane += 1
+		if in_lane >= 2:
+			mult *= 1.0 + _effects.command_link_pct / 100.0
+	return mult
+
+## Chain: satu lompatan ke musuh terdekat (bukan target), tanpa rekursi/side-effect.
+func _chain(unit, target, dealt: int) -> void:
+	var best = null
+	var best_d := INF
+	for enemy in _battlefield.combatants_in_lane(unit.lane):
+		if enemy == target or enemy.is_dead():
+			continue
+		var d: float = absf(enemy.x - target.x)
+		if d < best_d:
+			best_d = d
+			best = enemy
+	if best != null:
+		best.take_damage(int(round(float(dealt) * _effects.chain_pct / 100.0)))
 
 func _remove_dead_enemies() -> void:
 	for lane in range(_battlefield.lane_count):
@@ -92,6 +131,7 @@ func _update_enemies(dt: float) -> void:
 		var blocked: bool = _battlefield.is_lane_blocked(lane)
 		for enemy in _battlefield.combatants_in_lane(lane).duplicate():
 			enemy.tick(dt)
+			enemy.tick_status(dt)
 			var blocker = _find_blocker(enemy)
 			if blocker == null:
 				if not blocked:
@@ -127,6 +167,10 @@ func _remove_dead_units() -> void:
 		if unit.is_dead():
 			_units.erase(unit)
 			_bus.emit("UnitDied", {"unit_kind": unit.kind, "lane": unit.lane})
+			if _effects != null and _effects.volatile_damage > 0:
+				for enemy in _battlefield.combatants_in_lane(unit.lane):
+					if not enemy.is_dead():
+						enemy.take_damage(_effects.volatile_damage)
 
 func _resolve_reached_base() -> void:
 	for lane in range(_battlefield.lane_count):
