@@ -26,6 +26,20 @@ func test_take_damage_and_death() -> void:
 	assert_eq(enemy.hp, 0, "HP tidak negatif")
 	assert_true(enemy.is_dead(), "HP 0 berarti mati")
 
+func test_slow_reduces_speed_and_expires() -> void:
+	var enemy = Enemy.new("goblin", _goblin_stats(), 0, 10.0)
+	enemy.apply_slow(50.0, 2.0)
+	assert_almost_eq(enemy.effective_speed(), 0.5, 0.0001, "slow 50%")
+	enemy.tick_status(3.0)
+	assert_almost_eq(enemy.effective_speed(), 1.0, 0.0001, "habis -> normal")
+
+func test_mark_bonus_and_expire() -> void:
+	var enemy = Enemy.new("goblin", _goblin_stats(), 0, 5.0)
+	enemy.mark(2.0, 25.0)
+	assert_almost_eq(enemy.mark_bonus(), 25.0, 0.0001, "tertandai")
+	enemy.tick_status(3.0)
+	assert_almost_eq(enemy.mark_bonus(), 0.0, 0.0001, "kadaluarsa")
+
 func test_enemy_cooldown_ticks_and_ready() -> void:
 	var enemy = Enemy.new("goblin", _goblin_stats(), 0, 5.0, 1.0)
 	assert_true(enemy.ready(), "mulai siap (cooldown 0)")

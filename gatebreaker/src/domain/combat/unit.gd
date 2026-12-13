@@ -65,8 +65,9 @@ func select_target(enemies: Array):
 			best = enemy
 	return best
 
-func attack(enemy, speed_mult: float = 1.0) -> int:
-	var dealt := Damage.compute(atk, enemy.armor)
+func attack(enemy, speed_mult: float = 1.0, atk_override: int = -1) -> int:
+	var base_atk := atk if atk_override < 0 else atk_override
+	var dealt := Damage.compute(base_atk, enemy.armor, enemy.mark_bonus())
 	enemy.take_damage(dealt)
 	cooldown = 1.0 / maxf(0.0001, atk_speed * speed_mult)
 	return dealt

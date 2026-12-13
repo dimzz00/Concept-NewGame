@@ -13,6 +13,10 @@ var speed: float
 var is_flying: bool
 var atk_speed: float
 var cooldown: float = 0.0
+var slow_remaining: float = 0.0
+var slow_mult: float = 1.0
+var marked_remaining: float = 0.0
+var mark_bonus_pct: float = 0.0
 
 func _init(p_kind: String, stats: Dictionary, p_lane: int, p_x: float, p_atk_speed: float = 1.0) -> void:
 	kind = p_kind
@@ -26,7 +30,31 @@ func _init(p_kind: String, stats: Dictionary, p_lane: int, p_x: float, p_atk_spe
 	atk_speed = p_atk_speed
 
 func move(dt: float) -> void:
-	x = maxf(0.0, x - speed * dt)
+	x = maxf(0.0, x - effective_speed() * dt)
+
+func effective_speed() -> float:
+	return speed * (slow_mult if slow_remaining > 0.0 else 1.0)
+
+func apply_slow(pct: float, duration: float) -> void:
+	slow_mult = minf(slow_mult, 1.0 - pct / 100.0)
+	slow_remaining = maxf(slow_remaining, duration)
+
+func mark(duration: float, bonus_pct: float) -> void:
+	mark_bonus_pct = maxf(mark_bonus_pct, bonus_pct)
+	marked_remaining = maxf(marked_remaining, duration)
+
+func mark_bonus() -> float:
+	return mark_bonus_pct if marked_remaining > 0.0 else 0.0
+
+func tick_status(dt: float) -> void:
+	if slow_remaining > 0.0:
+		slow_remaining = maxf(0.0, slow_remaining - dt)
+		if slow_remaining == 0.0:
+			slow_mult = 1.0
+	if marked_remaining > 0.0:
+		marked_remaining = maxf(0.0, marked_remaining - dt)
+		if marked_remaining == 0.0:
+			mark_bonus_pct = 0.0
 
 func reached_base() -> bool:
 	return x <= 0.0
