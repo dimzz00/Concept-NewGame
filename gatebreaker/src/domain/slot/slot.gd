@@ -19,6 +19,16 @@ func _init(rng, symbols: Array, pity_spins: int) -> void:
 func pity_active() -> bool:
 	return _pity_counter >= _pity_spins
 
+## Skala bobot simbol yang `kind` atau `rarity`-nya cocok (persisten untuk run).
+func add_weight(key: String, mult: float) -> void:
+	for s in _symbols:
+		if s.kind == key or s.rarity == key:
+			s.weight = s.weight * mult
+
+## Tambah hitungan pity (aproksimasi "pity Prism"), clamp ke ambang.
+func boost_pity(n: int) -> void:
+	_pity_counter = mini(_pity_spins, _pity_counter + maxi(0, n))
+
 func spin() -> Array:
 	if _symbols.is_empty():
 		var empty_board: Array = []

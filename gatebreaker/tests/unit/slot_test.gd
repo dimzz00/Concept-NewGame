@@ -70,3 +70,24 @@ func test_returned_cells_are_independent_instances() -> void:
 	board[0].id = "MUTATED"
 	var next_board: Array = slot.spin()
 	assert_eq(next_board[0].id, original_id, "mutasi sel tidak boleh merusak pool simbol")
+
+func test_add_weight_zero_removes_from_pool() -> void:
+	var symbols: Array = [
+		Symbol.new("unit_grunt", "unit", 10.0, "common"),
+		Symbol.new("core_x", "core", 10.0, "core"),
+		Symbol.new("void", "void", 10.0, "common"),
+	]
+	var slot = Slot.new(RngSeeded.new(7), symbols, 6)
+	slot.add_weight("core", 0.0)
+	var saw_core := false
+	for _i in range(50):
+		for s in slot.spin():
+			if s.kind == "core":
+				saw_core = true
+	assert_false(saw_core, "core bobot 0 -> tak muncul")
+
+func test_boost_pity_triggers() -> void:
+	var symbols: Array = [Symbol.new("unit_grunt", "unit", 1.0, "common"), Symbol.new("void", "void", 99.0, "common")]
+	var slot = Slot.new(RngSeeded.new(1), symbols, 3)
+	slot.boost_pity(3)
+	assert_true(slot.pity_active(), "pity aktif setelah boost")
